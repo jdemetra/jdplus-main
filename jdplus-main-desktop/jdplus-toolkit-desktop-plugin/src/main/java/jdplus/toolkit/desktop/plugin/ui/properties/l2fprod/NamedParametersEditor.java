@@ -1,13 +1,12 @@
 package jdplus.toolkit.desktop.plugin.ui.properties.l2fprod;
 
 import com.l2fprod.common.beans.editor.AbstractPropertyEditor;
-import jdplus.toolkit.base.api.data.Parameter;
-import jdplus.toolkit.desktop.plugin.util.NbComponents;
-
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Window;
 import java.awt.event.ActionEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import javax.swing.AbstractAction;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -18,6 +17,8 @@ import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
+import jdplus.toolkit.base.api.data.Parameter;
+import jdplus.toolkit.desktop.plugin.util.NbComponents;
 
 /**
  *
@@ -44,8 +45,8 @@ public class NamedParametersEditor extends AbstractPropertyEditor {
     }
 
     void fireChanged() {
-        NamedParameters old=nparameters;
-        nparameters=new NamedParameters().addAll(old.all());
+        NamedParameters old = nparameters;
+        nparameters = new NamedParameters().addAll(old.all());
         firePropertyChange(old, nparameters);
     }
 
@@ -83,8 +84,7 @@ class ParametersEditorDlg extends JDialog {
 
         final JPanel pane = new JPanel(new BorderLayout());
         pane.setBorder(BorderFactory.createEmptyBorder(3, 3, 3, 3));
-        final JTable table = new JTable(
-                new DefaultTableModel() {
+        final JTable table = new JTable(new DefaultTableModel() {
 
             @Override
             public int getColumnCount() {
@@ -94,28 +94,20 @@ class ParametersEditorDlg extends JDialog {
             @Override
             public String getColumnName(int column) {
                 return switch (column) {
-                    case 0 ->
-                        "Variable";
-                    case 1 ->
-                        "Fixed";
-                    case 2 ->
-                        "Value";
-                    default ->
-                        "";
+                    case 0 -> "Variable";
+                    case 1 -> "Fixed";
+                    case 2 -> "Value";
+                    default -> "";
                 };
             }
 
             @Override
             public Class<?> getColumnClass(int columnIndex) {
                 return switch (columnIndex) {
-                    case 0 ->
-                        String.class;
-                    case 1 ->
-                        Boolean.class;
-                    case 2 ->
-                        Double.class;
-                    default ->
-                        null;
+                    case 0 -> String.class;
+                    case 1 -> Boolean.class;
+                    case 2 -> Double.class;
+                    default -> null;
                 };
             }
 
@@ -133,15 +125,11 @@ class ParametersEditorDlg extends JDialog {
             public Object getValueAt(int row, int column) {
 
                 return switch (column) {
-                    case 0 ->
-                        parameters.get(row).getName();
-                    case 1 ->
-                        parameters.get(row).getObject().isFixed();
-                    case 2 ->
-                        parameters.get(row).getObject().getValue();
-                    default ->
-                        null;
-                }; //== ParameterType.Fixed;
+                    case 0 -> parameters.get(row).getName();
+                    case 1 -> parameters.get(row).getObject().isFixed();
+                    case 2 -> parameters.get(row).getObject().getValue();
+                    default -> null;
+                }; // == ParameterType.Fixed;
             }
 
             @Override
@@ -197,7 +185,7 @@ class ParametersEditorDlg extends JDialog {
         buttonPane.add(restoreButton);
 
         buttonPane.add(Box.createGlue());
-        final JButton okButton = new JButton("Ok");
+        final JButton okButton = new JButton("OK");
         okButton.setPreferredSize(new Dimension(80, 27));
         okButton.addActionListener(ev -> {
             dirty = true;
@@ -222,6 +210,19 @@ class ParametersEditorDlg extends JDialog {
         pane.add(NbComponents.newJScrollPane(table), BorderLayout.CENTER);
         setMinimumSize(new Dimension(150, 200));
         setContentPane(pane);
+
+        this.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                if (table.getCellEditor() != null) {
+                    table.getCellEditor().stopCellEditing();
+                }
+                parameters.set(initial);
+                dirty = false;
+                ParametersEditorDlg.this.setVisible(false);
+            }
+        });
+
         pack();
         setLocationRelativeTo(owner);
         setModal(true);

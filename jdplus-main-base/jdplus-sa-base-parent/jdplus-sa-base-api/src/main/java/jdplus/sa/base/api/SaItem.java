@@ -1,21 +1,24 @@
 /*
  * Copyright 2020 National Bank of Belgium
  *
- * Licensed under the EUPL, Version 1.2 or – as soon they will be approved 
+ * Licensed under the EUPL, Version 1.2 or – as soon they will be approved
  * by the European Commission - subsequent versions of the EUPL (the "Licence");
  * You may not use this work except in compliance with the Licence.
  * You may obtain a copy of the Licence at:
  *
  * https://joinup.ec.europa.eu/software/page/eupl
  *
- * Unless required by applicable law or agreed to in writing, software 
+ * Unless required by applicable law or agreed to in writing, software
  * distributed under the Licence is distributed on an "AS IS" basis,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the Licence for the specific language governing permissions and 
+ * See the Licence for the specific language governing permissions and
  * limitations under the Licence.
  */
 package jdplus.sa.base.api;
 
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import jdplus.toolkit.base.api.processing.ProcQuality;
 import jdplus.toolkit.base.api.timeseries.TimeSelector;
 import jdplus.toolkit.base.api.timeseries.Ts;
@@ -25,9 +28,6 @@ import jdplus.toolkit.base.api.timeseries.TsFactory;
 import jdplus.toolkit.base.api.timeseries.TsInformationType;
 import jdplus.toolkit.base.api.timeseries.TsPeriod;
 import jdplus.toolkit.base.api.timeseries.regression.ModellingContext;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  *
@@ -40,11 +40,9 @@ public final class SaItem {
 
     public static final String COMMENT = "comment";
 
-    @lombok.NonNull
-    String name;
+    @lombok.NonNull String name;
 
-    @lombok.NonNull
-    SaDefinition definition;
+    @lombok.NonNull SaDefinition definition;
 
     @lombok.Singular("meta")
     @lombok.EqualsAndHashCode.Exclude
@@ -135,7 +133,7 @@ public final class SaItem {
                 .policy(EstimationPolicyType.None)
                 .build();
         return new SaItem(name, ndef, meta, priority, null, false);
-     }
+    }
 
     /**
      * Keep the domain and the estimation specifications and put a new time
@@ -158,12 +156,8 @@ public final class SaItem {
 
     public SaItem withTsMetaData(Map<String, String> info) {
         Ts cur = definition.getTs();
-        Ts ncur = cur.toBuilder().clearMeta()
-                .meta(info)
-                .build();
-        SaDefinition ndef = definition.toBuilder()
-                .ts(ncur)
-                .build();
+        Ts ncur = cur.toBuilder().clearMeta().meta(info).build();
+        SaDefinition ndef = definition.toBuilder().ts(ncur).build();
         return new SaItem(name, ndef, meta, priority, estimation, processed);
     }
 
@@ -213,7 +207,7 @@ public final class SaItem {
                     // workaround against incomplete estimation
                     // Unoptimized solution
                     // SaSpecification pointSpec = estimation.getPointSpec();
-                    //if (pointSpec == null)
+                    // if (pointSpec == null)
                     SaSpecification pointSpec = definition.getEstimationSpec();
                     SaDefinition pdef = SaDefinition.builder()
                             .ts(definition.getTs())
@@ -261,11 +255,16 @@ public final class SaItem {
     public SaDocument asDocument() {
         SaEstimation e = getEstimation();
         if (e == null) {
-            return new SaDocument(name, definition.getTs(), definition.getEstimationSpec(),
-                    null, null, ProcQuality.Undefined);
+            return new SaDocument(
+                    name, definition.getTs(), definition.getEstimationSpec(), null, null, ProcQuality.Undefined);
         } else {
-            return new SaDocument(name, definition.getTs(), definition.getEstimationSpec(),
-                    e.getResults(), e.getDiagnostics(), e.getQuality());
+            return new SaDocument(
+                    name,
+                    definition.getTs(),
+                    definition.getEstimationSpec(),
+                    e.getResults(),
+                    e.getDiagnostics(),
+                    e.getQuality());
         }
     }
 
@@ -275,7 +274,9 @@ public final class SaItem {
 
     public SaItem refresh(EstimationPolicy policy, SaSpecification dspec, TsInformationType type) {
         TsData oldData = definition.getTs().getData();
-        Ts nts = type != TsInformationType.None ? definition.getTs().unfreeze(TsFactory.getDefault(), type) : definition.getTs();
+        Ts nts = type != TsInformationType.None
+                ? definition.getTs().unfreeze(TsFactory.getDefault(), type)
+                : definition.getTs();
         if (dspec == null) {
             dspec = definition.getDomainSpec();
         }
@@ -292,12 +293,13 @@ public final class SaItem {
             SaProcessingFactory fac = SaManager.factoryFor(dspec);
             SaSpecification espec = definition.getEstimationSpec();
             if (fac != null) {
-                if (pspec != null) {
+                if (pspec != null && dspec.getClass().isInstance(pspec)) {
                     TsDomain frozenSpan = policy.getFrozenSpan();
                     if (frozenSpan == null) {
                         switch (policy.getPolicy()) {
                             case LastOutliers ->
-                                frozenSpan = oldData.getDomain().select(TimeSelector.excluding(0, oldData.getAnnualFrequency()));
+                                frozenSpan = oldData.getDomain()
+                                        .select(TimeSelector.excluding(0, oldData.getAnnualFrequency()));
                             case Current -> {
                                 TsPeriod end = oldData.getEnd();
                                 TsPeriod nend = nts.getData().getEnd();
@@ -322,5 +324,4 @@ public final class SaItem {
             return new SaItem(name, ndef, meta, priority, null, false);
         }
     }
-
 }

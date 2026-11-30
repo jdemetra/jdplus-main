@@ -4,6 +4,9 @@
  */
 package jdplus.toolkit.desktop.plugin.ui.properties.l2fprod;
 
+import static javax.swing.SwingConstants.CENTER;
+
+import javax.swing.UIManager;
 import javax.swing.table.DefaultTableCellRenderer;
 
 /**
@@ -14,12 +17,14 @@ public class ArrayRenderer extends DefaultTableCellRenderer {
 
     public ArrayRenderer() {
         super();
+        setBackground(UIManager.getColor("Button.background"));
+        setHorizontalAlignment(CENTER);
+        setVerticalAlignment(CENTER);
     }
 
     @Override
     protected void setValue(Object value) {
-        //super.setValue(value);
-        setText("");
+        // super.setValue(value);
+        setText("...");
     }
-
 }
