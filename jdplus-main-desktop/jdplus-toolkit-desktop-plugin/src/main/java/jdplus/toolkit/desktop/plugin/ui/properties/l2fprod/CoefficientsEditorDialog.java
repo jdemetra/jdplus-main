@@ -255,7 +255,7 @@ public class CoefficientsEditorDialog extends JDialog {
             buttonPane.setLayout(layout);
 
             buttonPane.add(Box.createGlue());
-            final JButton okButton = new JButton("Ok");
+            final JButton okButton = new JButton("OK");
             okButton.setPreferredSize(new Dimension(60, 27));
             okButton.setFocusPainted(false);
             okButton.addActionListener(event -> NewCoefficientDialog.this.setVisible(false));
@@ -394,7 +394,7 @@ public class CoefficientsEditorDialog extends JDialog {
             buttonPane.setLayout(layout);
 
             buttonPane.add(Box.createGlue());
-            final JButton okButton = new JButton("Ok");
+            final JButton okButton = new JButton("OK");
             okButton.setPreferredSize(new Dimension(60, 27));
             okButton.setFocusPainted(false);
             okButton.addActionListener(event -> EditorDialog.this.setVisible(false));
