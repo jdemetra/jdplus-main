@@ -1,17 +1,17 @@
 /*
  * Copyright 2023 National Bank of Belgium
  *
- * Licensed under the EUPL, Version 1.2 or – as soon they will be approved 
+ * Licensed under the EUPL, Version 1.2 or – as soon they will be approved
  * by the European Commission - subsequent versions of the EUPL (the "Licence");
  * You may not use this work except in compliance with the Licence.
  * You may obtain a copy of the Licence at:
  *
  * https://joinup.ec.europa.eu/software/page/eupl
  *
- * Unless required by applicable law or agreed to in writing, software 
+ * Unless required by applicable law or agreed to in writing, software
  * distributed under the Licence is distributed on an "AS IS" basis,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the Licence for the specific language governing permissions and 
+ * See the Licence for the specific language governing permissions and
  * limitations under the Licence.
  */
 package jdplus.x13.desktop.plugin.x13.descriptors;
@@ -25,6 +25,9 @@ import java.awt.Window;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import javax.swing.AbstractCellEditor;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -69,6 +72,10 @@ public class SigmaVecPropertyEditor extends AbstractPropertyEditor {
         }
     }
 
+    public void discardChanges() {
+        ((SigmavecEditor) editor).setGroups(groups);
+    }
+
     class SigmavecEditor extends JPanel {
 
         private SigmaVecOption[] ngroups;
@@ -77,8 +84,7 @@ public class SigmaVecPropertyEditor extends AbstractPropertyEditor {
             final JButton button = new JButton("...");
             button.addActionListener(event -> {
                 JPanel pane = new JPanel(new BorderLayout());
-                final JTable table = new JTable(
-                        new DefaultTableModel() {
+                final JTable table = new JTable(new DefaultTableModel() {
 
                     @Override
                     public int getColumnCount() {
@@ -137,6 +143,37 @@ public class SigmaVecPropertyEditor extends AbstractPropertyEditor {
 
                 Window ancestor = SwingUtilities.getWindowAncestor(button);
                 JDialog dlg = new JDialog(ancestor, Dialog.ModalityType.TOOLKIT_MODAL);
+
+                final JPanel buttonPane = new JPanel();
+                BoxLayout layout = new BoxLayout(buttonPane, BoxLayout.LINE_AXIS);
+                buttonPane.setLayout(layout);
+                buttonPane.add(Box.createGlue());
+                final JButton okButton = new JButton("OK");
+                okButton.setPreferredSize(new Dimension(80, 27));
+                okButton.addActionListener(okEvent -> {
+                    if (table.getCellEditor() != null) {
+                        table.getCellEditor().stopCellEditing();
+                    }
+                    fireChanged(ngroups);
+                    dlg.setVisible(false);
+                });
+                okButton.setFocusPainted(false);
+                buttonPane.add(okButton);
+                final JButton cancelButton = new JButton("Cancel");
+                cancelButton.setPreferredSize(new Dimension(80, 27));
+                cancelButton.setFocusPainted(false);
+                cancelButton.addActionListener(cancelEvent -> {
+                    if (table.getCellEditor() != null) {
+                        table.getCellEditor().stopCellEditing();
+                    }
+                    discardChanges();
+                    dlg.setVisible(false);
+                });
+                buttonPane.add(cancelButton);
+                buttonPane.setBorder(BorderFactory.createEmptyBorder(3, 0, 0, 0));
+                pane.add(buttonPane, BorderLayout.SOUTH);
+                pane.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+
                 dlg.setContentPane(pane);
                 dlg.addWindowListener(new WindowAdapter() {
 
@@ -145,10 +182,11 @@ public class SigmaVecPropertyEditor extends AbstractPropertyEditor {
                         if (table.getCellEditor() != null) {
                             table.getCellEditor().stopCellEditing();
                         }
-                        fireChanged(ngroups);
+                        discardChanges();
+                        dlg.setVisible(false);
                     }
                 });
-                dlg.setMinimumSize(new Dimension(300, 300));
+                dlg.setMinimumSize(new Dimension(300, 350));
                 dlg.setModal(true);
                 dlg.setLocationRelativeTo(ancestor);
                 dlg.setVisible(true);

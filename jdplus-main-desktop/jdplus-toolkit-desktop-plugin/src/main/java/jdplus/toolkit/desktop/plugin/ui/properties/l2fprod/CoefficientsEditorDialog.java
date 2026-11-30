@@ -1,17 +1,17 @@
 /*
  * Copyright 2017 National Bank of Belgium
  *
- * Licensed under the EUPL, Version 1.1 or – as soon they will be approved 
+ * Licensed under the EUPL, Version 1.1 or – as soon they will be approved
  * by the European Commission - subsequent versions of the EUPL (the "Licence");
  * You may not use this work except in compliance with the Licence.
  * You may obtain a copy of the Licence at:
- * 
+ *
  * http://ec.europa.eu/idabc/eupl
- * 
- * Unless required by applicable law or agreed to in writing, software 
+ *
+ * Unless required by applicable law or agreed to in writing, software
  * distributed under the Licence is distributed on an "AS IS" basis,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the Licence for the specific language governing permissions and 
+ * See the Licence for the specific language governing permissions and
  * limitations under the Licence.
  */
 package jdplus.toolkit.desktop.plugin.ui.properties.l2fprod;
@@ -22,10 +22,7 @@ import com.l2fprod.common.propertysheet.PropertySheet;
 import com.l2fprod.common.propertysheet.PropertySheetPanel;
 import com.l2fprod.common.propertysheet.PropertySheetTable;
 import com.l2fprod.common.propertysheet.PropertySheetTableModel;
-import jdplus.toolkit.desktop.plugin.DemetraIcons;
-import jdplus.toolkit.desktop.plugin.util.NbComponents;
 import ec.util.list.swing.JLists;
-
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Window;
@@ -50,6 +47,8 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
+import jdplus.toolkit.desktop.plugin.DemetraIcons;
+import jdplus.toolkit.desktop.plugin.util.NbComponents;
 
 /**
  *
@@ -99,7 +98,8 @@ public class CoefficientsEditorDialog extends JDialog {
                     coefficients.getFixedCoefficients().put(split[0], new double[Integer.parseInt(split[1])]);
                 }
                 SwingUtilities.invokeLater(() -> {
-                    list.setModel(JLists.modelOf(coefficients.getFixedCoefficients().keySet().toArray(new String[keys.size()])));
+                    list.setModel(JLists.modelOf(
+                            coefficients.getFixedCoefficients().keySet().toArray(new String[keys.size()])));
                     list.invalidate();
                     updateAvailableNames();
                 });
@@ -119,7 +119,8 @@ public class CoefficientsEditorDialog extends JDialog {
                 dirty = true;
                 coefficients.getFixedCoefficients().remove(current);
                 SwingUtilities.invokeLater(() -> {
-                    list.setModel(JLists.modelOf(coefficients.getFixedCoefficients().keySet().toArray(new String[keys.size()])));
+                    list.setModel(JLists.modelOf(
+                            coefficients.getFixedCoefficients().keySet().toArray(new String[keys.size()])));
                     list.invalidate();
                     updateAvailableNames();
                 });
@@ -129,7 +130,7 @@ public class CoefficientsEditorDialog extends JDialog {
             }
         });
         buttonPane.add(deleteButton);
-        
+
         final JButton clearButton = new JButton(DemetraIcons.BROOM);
         clearButton.setToolTipText("Clear");
         clearButton.setPreferredSize(new Dimension(30, 30));
@@ -141,7 +142,8 @@ public class CoefficientsEditorDialog extends JDialog {
                     dirty = true;
                     coefficients.getFixedCoefficients().clear();
                     SwingUtilities.invokeLater(() -> {
-                        list.setModel(JLists.modelOf(coefficients.getFixedCoefficients().keySet().toArray(new String[keys.size()])));
+                        list.setModel(JLists.modelOf(
+                                coefficients.getFixedCoefficients().keySet().toArray(new String[keys.size()])));
                         list.invalidate();
                         updateAvailableNames();
                     });
@@ -157,7 +159,8 @@ public class CoefficientsEditorDialog extends JDialog {
         editButton.setPreferredSize(new Dimension(30, 30));
         editButton.setFocusPainted(false);
         editButton.addActionListener(event -> {
-            final EditorDialog dialog = new EditorDialog(SwingUtilities.getWindowAncestor(this),
+            final EditorDialog dialog = new EditorDialog(
+                    SwingUtilities.getWindowAncestor(this),
                     coefficients.getFixedCoefficients().get(current));
             dialog.setTitle(current);
             dialog.setVisible(true);
@@ -169,7 +172,7 @@ public class CoefficientsEditorDialog extends JDialog {
         buttonPane.add(editButton);
 
         buttonPane.add(Box.createGlue());
-        final JButton okButton = new JButton("Done");
+        final JButton okButton = new JButton("OK");
         okButton.setPreferredSize(new Dimension(60, 27));
         okButton.setFocusPainted(false);
         okButton.addActionListener(event -> CoefficientsEditorDialog.this.setVisible(false));
@@ -189,11 +192,13 @@ public class CoefficientsEditorDialog extends JDialog {
                 current = null;
             }
         });
-        
-        list.addPropertyChangeListener(evt -> clearButton.setEnabled(list.getModel() != null && list.getModel().getSize() > 0));
 
-        addPropertyChangeListener(AVAILABLE_NAMES, (PropertyChangeEvent pce) -> addButton.setEnabled(!availableNames.isEmpty()));
-        
+        list.addPropertyChangeListener(evt -> clearButton.setEnabled(
+                list.getModel() != null && list.getModel().getSize() > 0));
+
+        addPropertyChangeListener(
+                AVAILABLE_NAMES, (PropertyChangeEvent pce) -> addButton.setEnabled(!availableNames.isEmpty()));
+
         addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent we) {
@@ -216,7 +221,7 @@ public class CoefficientsEditorDialog extends JDialog {
         availableNames.clear();
         Set<String> keys = coefficients.getFixedCoefficients().keySet();
         for (String all : coefficients.getAllNames()) {
-            String[] tokens = all.split("#"); //all.replaceAll("\\#\\d+", "");
+            String[] tokens = all.split("#"); // all.replaceAll("\\#\\d+", "");
             if (!keys.contains(tokens[0])) {
                 availableNames.add(all);
             }
@@ -250,7 +255,7 @@ public class CoefficientsEditorDialog extends JDialog {
             buttonPane.setLayout(layout);
 
             buttonPane.add(Box.createGlue());
-            final JButton okButton = new JButton("Done");
+            final JButton okButton = new JButton("Ok");
             okButton.setPreferredSize(new Dimension(60, 27));
             okButton.setFocusPainted(false);
             okButton.addActionListener(event -> NewCoefficientDialog.this.setVisible(false));
@@ -258,6 +263,14 @@ public class CoefficientsEditorDialog extends JDialog {
             buttonPane.setBorder(BorderFactory.createEmptyBorder(3, 0, 0, 0));
             pane.add(buttonPane, BorderLayout.SOUTH);
             pane.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+            NewCoefficientDialog.this.setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
+            NewCoefficientDialog.this.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosing(WindowEvent e) {
+                    combo.setSelectedItem(null);
+                    NewCoefficientDialog.this.setVisible(false);
+                }
+            });
 
             setContentPane(pane);
             setLocationRelativeTo(owner);
@@ -329,17 +342,16 @@ public class CoefficientsEditorDialog extends JDialog {
                         }
                         elements_.set(list.getSelectedIndex(), ((Number) evt.getNewValue()).doubleValue());
                     });
-                    model.setProperties(new Property[]{def});
+                    model.setProperties(new Property[] {def});
 
                 } else {
-                    model.setProperties(new Property[]{});
+                    model.setProperties(new Property[] {});
                 }
             });
 
             psp.addFocusListener(new FocusListener() {
                 @Override
-                public void focusGained(FocusEvent e) {
-                }
+                public void focusGained(FocusEvent e) {}
 
                 @Override
                 public void focusLost(FocusEvent e) {
@@ -369,7 +381,7 @@ public class CoefficientsEditorDialog extends JDialog {
 
                             elements_.set(list.getSelectedIndex(), ((Number) e.getNewValue()).doubleValue());
                         });
-                        model.setProperties(new Property[]{def});
+                        model.setProperties(new Property[] {def});
                     }
                 } catch (RuntimeException err) {
                 } finally {
@@ -382,7 +394,7 @@ public class CoefficientsEditorDialog extends JDialog {
             buttonPane.setLayout(layout);
 
             buttonPane.add(Box.createGlue());
-            final JButton okButton = new JButton("Done");
+            final JButton okButton = new JButton("Ok");
             okButton.setPreferredSize(new Dimension(60, 27));
             okButton.setFocusPainted(false);
             okButton.addActionListener(event -> EditorDialog.this.setVisible(false));
@@ -390,6 +402,17 @@ public class CoefficientsEditorDialog extends JDialog {
             buttonPane.setBorder(BorderFactory.createEmptyBorder(3, 0, 0, 0));
             pane.add(buttonPane, BorderLayout.SOUTH);
             pane.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+
+            EditorDialog.this.setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
+            EditorDialog.this.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosing(WindowEvent e) {
+                    elements_.clear();
+                    Arrays.stream(elements).map(Double::valueOf).forEach(elements_::add);
+                    dirty_ = false;
+                    EditorDialog.this.setVisible(false);
+                }
+            });
 
             setMinimumSize(new Dimension(400, 200));
             setContentPane(pane);

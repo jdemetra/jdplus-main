@@ -1,30 +1,32 @@
 /*
  * Copyright 2016 National Bank of Belgium
  *
- * Licensed under the EUPL, Version 1.1 or – as soon they will be approved 
+ * Licensed under the EUPL, Version 1.1 or – as soon they will be approved
  * by the European Commission - subsequent versions of the EUPL (the "Licence");
  * You may not use this work except in compliance with the Licence.
  * You may obtain a copy of the Licence at:
- * 
+ *
  * http://ec.europa.eu/idabc/eupl
- * 
- * Unless required by applicable law or agreed to in writing, software 
+ *
+ * Unless required by applicable law or agreed to in writing, software
  * distributed under the Licence is distributed on an "AS IS" basis,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the Licence for the specific language governing permissions and 
+ * See the Licence for the specific language governing permissions and
  * limitations under the Licence.
  */
 package jdplus.sa.desktop.plugin.multiprocessing.actions;
 
+import java.util.Arrays;
+import javax.swing.JOptionPane;
+import jdplus.sa.base.api.SaSpecification;
 import jdplus.sa.desktop.plugin.multiprocessing.ui.MultiProcessingController;
 import jdplus.sa.desktop.plugin.multiprocessing.ui.MultiProcessingDocument;
 import jdplus.sa.desktop.plugin.multiprocessing.ui.MultiProcessingManager;
 import jdplus.sa.desktop.plugin.multiprocessing.ui.SaBatchUI;
 import jdplus.sa.desktop.plugin.multiprocessing.ui.SaNode;
-import jdplus.toolkit.desktop.plugin.workspace.WorkspaceItem;
 import jdplus.toolkit.desktop.plugin.ui.ActiveViewAction;
+import jdplus.toolkit.desktop.plugin.workspace.WorkspaceItem;
 import jdplus.toolkit.desktop.plugin.workspace.ui.JSpecSelectionComponent;
-import jdplus.sa.base.api.SaSpecification;
 import nbbrd.design.ClassNameConstant;
 import org.openide.DialogDescriptor;
 import org.openide.DialogDisplayer;
@@ -81,13 +83,35 @@ public final class SelectRefSpecification extends ActiveViewAction<SaBatchUI> {
         if (DialogDisplayer.getDefault().notify(dd) == NotifyDescriptor.OK_OPTION) {
             MultiProcessingController controller = cur.getController();
             WorkspaceItem<MultiProcessingDocument> document = controller.getDocument();
+            SaSpecification newSpec = (SaSpecification) c.getSpecification();
+            boolean applyRefSpec = false;
+            if (Arrays.stream(selection).anyMatch(s -> !s.getSpec().getClass().isInstance(newSpec))) {
+                applyRefSpec = (JOptionPane.YES_OPTION
+                        == JOptionPane.showConfirmDialog(
+                                null, """
+                        Changing the reference specification changes the seasonal adjustment method.
+                        For at least one selected item, the estimation specification would no longer match.
+                        Do you also want to apply the new method to those estimation specifications?
+                        Otherwise, the affected items will remain unchanged.""", Bundle.CTL_SelectRefSpecification(), JOptionPane.YES_NO_OPTION));
+            }
             for (SaNode o : selection) {
-                SaNode n = o.withDomainSpecification((SaSpecification) c.getSpecification());
+                SaNode n = o.withDomainSpecification(newSpec);
+                if (!o.getSpec().getClass().isInstance(newSpec)) {
+                    if (!applyRefSpec) {
+                        continue;
+                    }
+                    n = n.withEstimationSpecification(newSpec);
+                }
                 document.getElement().replace(o.getId(), n);
             }
             cur.redrawAll();
-            document.setDirty();
+            if (applyRefSpec
+                    || Arrays.stream(selection)
+                            .anyMatch(s -> s.getSpec().getClass().isInstance(newSpec))) {
+                document.setDirty();
+            }
             controller.setSaProcessingState(MultiProcessingController.SaProcessingState.READY);
+            cur.setSelection(null);
         }
     }
 }
