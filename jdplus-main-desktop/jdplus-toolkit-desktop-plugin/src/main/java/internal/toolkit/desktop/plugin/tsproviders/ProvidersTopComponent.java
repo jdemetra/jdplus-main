@@ -36,7 +36,7 @@ import org.openide.windows.WindowManager;
 @ActionReference(path = "Menu/Window" /*, position = 333 */)
 @TopComponent.OpenActionRegistration(displayName = "#CTL_ProvidersAction", preferredID = "ProvidersTopComponent")
 @NbBundle.Messages({
-    "CTL_ProvidersAction=Providers",
+    "CTL_ProvidersAction=Data Sources",
     "CTL_ProvidersTopComponent=Providers",
     "HINT_ProvidersTopComponent=This is a Providers window"
 })

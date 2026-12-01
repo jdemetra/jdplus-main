@@ -16,12 +16,21 @@
  */
 package jdplus.tramoseats.desktop.plugin.anomalydetection.ui;
 
-import jdplus.toolkit.desktop.plugin.util.Stopwatch;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.beans.PropertyVetoException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.logging.Level;
+import javax.swing.*;
+import jdplus.toolkit.base.api.timeseries.Ts;
+import jdplus.toolkit.base.api.timeseries.TsCollection;
+import jdplus.toolkit.base.core.regsarima.regular.CheckLast;
 import jdplus.toolkit.desktop.plugin.DemetraBehaviour;
 import jdplus.toolkit.desktop.plugin.DemetraIcons;
-import jdplus.tramoseats.desktop.plugin.anomalydetection.AnomalyItem;
-import jdplus.tramoseats.desktop.plugin.anomalydetection.ControlNode;
-import jdplus.tramoseats.desktop.plugin.anomalydetection.report.CheckLastReportAction;
 import jdplus.toolkit.desktop.plugin.components.JTsChart;
 import jdplus.toolkit.desktop.plugin.components.parts.HasTsCollection.TsUpdateMode;
 import jdplus.toolkit.desktop.plugin.concurrent.UIExecutors;
@@ -31,11 +40,12 @@ import jdplus.toolkit.desktop.plugin.properties.PropertySheetDialogBuilder;
 import jdplus.toolkit.desktop.plugin.ui.ActiveView;
 import jdplus.toolkit.desktop.plugin.ui.ActiveViewManager;
 import jdplus.toolkit.desktop.plugin.util.NbComponents;
-import jdplus.toolkit.base.api.timeseries.TsCollection;
-import jdplus.toolkit.base.api.timeseries.Ts;
+import jdplus.toolkit.desktop.plugin.util.Stopwatch;
 import jdplus.tramoseats.base.api.tramo.TramoSpec;
-import jdplus.toolkit.base.core.regsarima.regular.CheckLast;
 import jdplus.tramoseats.base.core.tramo.TramoKernel;
+import jdplus.tramoseats.desktop.plugin.anomalydetection.AnomalyItem;
+import jdplus.tramoseats.desktop.plugin.anomalydetection.ControlNode;
+import jdplus.tramoseats.desktop.plugin.anomalydetection.report.CheckLastReportAction;
 import nbbrd.design.ClassNameConstant;
 import org.netbeans.api.progress.ProgressHandle;
 import org.netbeans.core.spi.multiview.CloseOperationState;
@@ -52,37 +62,26 @@ import org.openide.util.ImageUtilities;
 import org.openide.util.NbBundle;
 import org.openide.windows.TopComponent;
 
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.beans.PropertyVetoException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.logging.Level;
-
 /**
  * Top Component for Check Last batch processing
  *
  * @author Mats Maggi
  */
-//@ConvertAsProperties(dtd = "-//demetra.desktop.anomalydetection.ui/CheckLastList//EN",
+// @ConvertAsProperties(dtd = "-//demetra.desktop.anomalydetection.ui/CheckLastList//EN",
 //        autostore = false)
-@TopComponent.Description(preferredID = "CheckLastTopComponent",
-        persistenceType = TopComponent.PERSISTENCE_ONLY_OPENED)
+@TopComponent.Description(preferredID = "CheckLastTopComponent", persistenceType = TopComponent.PERSISTENCE_ONLY_OPENED)
 @TopComponent.Registration(mode = "editor", openAtStartup = false)
 @ActionID(category = "Window", id = CheckLastTopComponent.ID)
 @ActionReference(path = "Menu/Statistical methods/Anomaly Detection")
 @TopComponent.OpenActionRegistration(displayName = "#CTL_CheckLastTopComponentAction")
 @NbBundle.Messages({
-    "CTL_CheckLastTopComponentAction=Check Last",
+    "CTL_CheckLastTopComponentAction=Check Last Observations",
     "CTL_CheckLastTopComponent=Check Last Batch Window",
     "HINT_CheckLastTopComponent=This is a Check Last Batch Window"
 })
 @lombok.extern.java.Log
-public final class CheckLastTopComponent extends TopComponent implements ExplorerManager.Provider, MultiViewElement, ActiveView {
+public final class CheckLastTopComponent extends TopComponent
+        implements ExplorerManager.Provider, MultiViewElement, ActiveView {
 
     @ClassNameConstant
     public static final String ID = "jdplus.tramoseats.desktop.plugin.anomalydetection.ui.CheckLastTopComponent";
@@ -98,7 +97,7 @@ public final class CheckLastTopComponent extends TopComponent implements Explore
     private JLabel itemsLabel;
     private JLabel defSpecLabel;
     private JButton prefButton;
-//    private JButton reportButton;
+    //    private JButton reportButton;
     // Visual Stuff
     private final JTsCheckLastList list;
     private final JCheckLastSummary summary;
@@ -158,7 +157,7 @@ public final class CheckLastTopComponent extends TopComponent implements Explore
         associateLookup(ExplorerUtils.createLookup(mgr, getActionMap()));
 
         try {
-            mgr.setSelectedNodes(new Node[]{node});
+            mgr.setSelectedNodes(new Node[] {node});
         } catch (PropertyVetoException ex) {
             Exceptions.printStackTrace(ex);
         }
@@ -199,21 +198,22 @@ public final class CheckLastTopComponent extends TopComponent implements Explore
         toolBar.addSeparator();
 
         toolBar.add(createSpecDropDownButton(list));
-        defSpecLabel = (JLabel) toolBar.add(new JLabel(list.getSpec() == null ? "" : list.getSpec().display()));
+        defSpecLabel = (JLabel) toolBar.add(
+                new JLabel(list.getSpec() == null ? "" : list.getSpec().display()));
 
         toolBar.add(Box.createHorizontalGlue());
         toolBar.addSeparator();
 
-//        reportButton = toolBar.add(new AbstractAction("", DemetraIcons.DOCUMENT_16) {
-//            @Override
-//            public void actionPerformed(ActionEvent e) {
-//                generateReport();
-//            }
-//        });
-//        reportButton.setText("Generate Report");
-//        reportButton.setHorizontalTextPosition(SwingConstants.RIGHT);
-//        reportButton.setToolTipText("Generate report of the check last processing");
-//        reportButton.setEnabled(false);
+        //        reportButton = toolBar.add(new AbstractAction("", DemetraIcons.DOCUMENT_16) {
+        //            @Override
+        //            public void actionPerformed(ActionEvent e) {
+        //                generateReport();
+        //            }
+        //        });
+        //        reportButton.setText("Generate Report");
+        //        reportButton.setHorizontalTextPosition(SwingConstants.RIGHT);
+        //        reportButton.setToolTipText("Generate report of the check last processing");
+        //        reportButton.setEnabled(false);
         return toolBar;
     }
     // </editor-fold>
@@ -232,7 +232,9 @@ public final class CheckLastTopComponent extends TopComponent implements Explore
                     TramoSpec s = TramoSpec.TR0;
                     JCheckBoxMenuItem source = (JCheckBoxMenuItem) e.getSource();
                     try {
-                        s = (TramoSpec) TramoSpec.class.getDeclaredField(source.getText()).get(TramoSpec.DEFAULT);
+                        s = (TramoSpec) TramoSpec.class
+                                .getDeclaredField(source.getText())
+                                .get(TramoSpec.DEFAULT);
                     } catch (IllegalAccessException | NoSuchFieldException | SecurityException ex) {
                         log.log(Level.SEVERE, "Tramo Specification " + source.getText() + " can't be accessed !");
                     }
@@ -249,7 +251,7 @@ public final class CheckLastTopComponent extends TopComponent implements Explore
                 item.setState(view.getSpec().display().equals(o.getName()));
                 item.setEnabled(!item.isSelected());
                 defSpecLabel.setText(view.getSpec().display());
-//                reportButton.setEnabled(false);
+                //                reportButton.setEnabled(false);
             }
             summary.set(null, null);
             chart.setTsCollection(TsCollection.EMPTY);
@@ -347,8 +349,7 @@ public final class CheckLastTopComponent extends TopComponent implements Explore
     }
 
     @Override
-    public void setMultiViewCallback(MultiViewElementCallback callback) {
-    }
+    public void setMultiViewCallback(MultiViewElementCallback callback) {}
 
     @Override
     public CloseOperationState canCloseElement() {
@@ -382,7 +383,8 @@ public final class CheckLastTopComponent extends TopComponent implements Explore
 
             DemetraBehaviour options = DemetraBehaviour.get();
 
-            ExecutorService executorService = UIExecutors.newFixedThreadPool(options.getBatchPoolSize(), options.getBatchPriority());
+            ExecutorService executorService =
+                    UIExecutors.newFixedThreadPool(options.getBatchPoolSize(), options.getBatchPriority());
             Stopwatch stopwatch = Stopwatch.createStarted();
             try {
                 executorService.invokeAll(tasks);
@@ -391,13 +393,27 @@ public final class CheckLastTopComponent extends TopComponent implements Explore
             }
 
             if (tasks.size() > 0) {
-                NotifyUtil.show("Check Last done !", "Processed " + tasks.size() + " items in " + stopwatch.stop(), MessageType.SUCCESS, null, null, null);
+                NotifyUtil.show(
+                        "Check Last done !",
+                        "Processed " + tasks.size() + " items in " + stopwatch.stop(),
+                        MessageType.SUCCESS,
+                        null,
+                        null,
+                        null);
                 if (!ActiveViewManager.getInstance().isActive(CheckLastTopComponent.this)) {
                     requestAttention(false);
                 }
             }
 
-            log.log(Level.INFO, String.format(Locale.ROOT, "Task: %s items in %s by %s executors with priority %s", tasks.size(), stopwatch.stop(), options.getBatchPoolSize(), options.getBatchPriority()));
+            log.log(
+                    Level.INFO,
+                    String.format(
+                            Locale.ROOT,
+                            "Task: %s items in %s by %s executors with priority %s",
+                            tasks.size(),
+                            stopwatch.stop(),
+                            options.getBatchPoolSize(),
+                            options.getBatchPriority()));
 
             executorService.shutdown();
 
@@ -446,7 +462,7 @@ public final class CheckLastTopComponent extends TopComponent implements Explore
             case DONE:
                 runButton.setEnabled(true);
                 if (!list.getMap().isEmpty()) {
-//                    reportButton.setEnabled(true);
+                    //                    reportButton.setEnabled(true);
                 }
                 makeBusy(false);
 
@@ -456,11 +472,11 @@ public final class CheckLastTopComponent extends TopComponent implements Explore
                 break;
             case PENDING:
                 runButton.setEnabled(true);
-//                reportButton.setEnabled(false);
+                //                reportButton.setEnabled(false);
                 break;
             case STARTED:
                 runButton.setEnabled(false);
-//                reportButton.setEnabled(false);
+                //                reportButton.setEnabled(false);
                 progressHandle = ProgressHandle.createHandle("Processing Check Last...", () -> worker.cancel(true));
                 progressHandle.start(100);
                 break;
@@ -514,7 +530,7 @@ public final class CheckLastTopComponent extends TopComponent implements Explore
 
         runButton.setEnabled(nbElements != 0);
 
-//        reportButton.setEnabled(false);
+        //        reportButton.setEnabled(false);
     }
 
     private void onNbCheckLastChange() {
@@ -522,21 +538,21 @@ public final class CheckLastTopComponent extends TopComponent implements Explore
         summary.set(null, null);
         chart.setTsCollection(TsCollection.EMPTY);
         list.getTsSelectionModel().clearSelection();
-//        reportButton.setEnabled(false);
+        //        reportButton.setEnabled(false);
     }
     // </editor-fold>
 
     // <editor-fold defaultstate="collapsed" desc="Properties I/O">
-//    void writeProperties(java.util.Properties p) {
-//        // better to version settings since initial version as advocated at
-//        // http://wiki.apidesign.org/wiki/PropertyFiles
-//        p.setProperty("version", "1.0");
-//        ToolsPersistence.writeTsCollection(list, p);
-//    }
-//
-//    void readProperties(java.util.Properties p) {
-//        String version = p.getProperty("version");
-//        ToolsPersistence.readTsCollection(list, p);
-//    }
+    //    void writeProperties(java.util.Properties p) {
+    //        // better to version settings since initial version as advocated at
+    //        // http://wiki.apidesign.org/wiki/PropertyFiles
+    //        p.setProperty("version", "1.0");
+    //        ToolsPersistence.writeTsCollection(list, p);
+    //    }
+    //
+    //    void readProperties(java.util.Properties p) {
+    //        String version = p.getProperty("version");
+    //        ToolsPersistence.readTsCollection(list, p);
+    //    }
     // </editor-fold>
 }
