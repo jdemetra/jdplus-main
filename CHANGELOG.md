@@ -29,8 +29,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - ![OTHER] Generate output in the csv matrix for statistical tests [#1077](https://github.com/jdemetra/jd3-main/issues/1077)
 - ![IO] Fix XML entity size limits [#1085](https://github.com/jdemetra/jd3-main/issues/1085)
 - ![UI] Fix logo in shortcuts [#261](https://github.com/jdemetra/jdplus-main/issues/261)
-- ![UI] Fixed cell height for new items in variables editor to display user-defined variables properly [#1084](https://github.com/jdemetra/jdplus-main/issues/1084) 
+- ![UI] Fixed cell height for new items in variables editor to display user-defined variables properly [#1084](https://github.com/jdemetra/jdplus-main/issues/1084)
 - ![UI][IO] Fixed switching the reference specification from a TramoSeats specification to X13 or vice versa by applying it to the estimation specification. Refreshing the model ignores the initial result specification in that case. [#843](https://github.com/jdemetra/jdplus-main/issues/843)
+- ![UI] Serious spelling mistake: Ouput instead of Output [#1089](https://github.com/jdemetra/jd3-main/issues/1089)
 
 ## [3.9.0] - 2026-09-14
 
