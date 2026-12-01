@@ -4,18 +4,16 @@
  */
 package internal.toolkit.desktop.plugin.tools;
 
-import jdplus.toolkit.desktop.plugin.tools.ToolsPersistence;
-import jdplus.toolkit.desktop.plugin.components.parts.HasColorScheme;
-import jdplus.toolkit.desktop.plugin.components.parts.HasTsCollection;
-import jdplus.toolkit.desktop.plugin.DemetraIcons;
-import jdplus.toolkit.desktop.plugin.util.NbComponents;
-import jdplus.toolkit.desktop.plugin.nodes.ControlNode;
-import jdplus.toolkit.desktop.plugin.components.JTsChart;
-import jdplus.toolkit.desktop.plugin.components.parts.HasColorSchemeSupport;
-
 import java.awt.BorderLayout;
 import javax.swing.*;
-
+import jdplus.toolkit.desktop.plugin.DemetraIcons;
+import jdplus.toolkit.desktop.plugin.components.JTsChart;
+import jdplus.toolkit.desktop.plugin.components.parts.HasColorScheme;
+import jdplus.toolkit.desktop.plugin.components.parts.HasColorSchemeSupport;
+import jdplus.toolkit.desktop.plugin.components.parts.HasTsCollection;
+import jdplus.toolkit.desktop.plugin.nodes.ControlNode;
+import jdplus.toolkit.desktop.plugin.tools.ToolsPersistence;
+import jdplus.toolkit.desktop.plugin.util.NbComponents;
 import nbbrd.design.ClassNameConstant;
 import org.netbeans.api.settings.ConvertAsProperties;
 import org.netbeans.core.spi.multiview.CloseOperationState;
@@ -35,17 +33,17 @@ import org.openide.windows.WindowManager;
 /**
  * Top component which displays something.
  */
-@ConvertAsProperties(dtd = "-//ec.nbdemetra.ui.tools//Chart//EN",
-        autostore = false)
-@TopComponent.Description(preferredID = "ChartTopComponent",
-        //iconBase="SET/PATH/TO/ICON/HERE", 
+@ConvertAsProperties(dtd = "-//ec.nbdemetra.ui.tools//Chart//EN", autostore = false)
+@TopComponent.Description(
+        preferredID = "ChartTopComponent",
+        // iconBase="SET/PATH/TO/ICON/HERE",
         persistenceType = TopComponent.PERSISTENCE_ONLY_OPENED)
 @TopComponent.Registration(mode = "output", openAtStartup = false)
 @ActionID(category = "Window", id = JTsChartTopComponent.ID)
 @ActionReference(path = "Menu/Tools/Container", position = 100)
 @TopComponent.OpenActionRegistration(displayName = "#CTL_ChartAction")
 @Messages({
-    "CTL_ChartAction=Chart",
+    "CTL_ChartAction=Time Series Chart",
     "CTL_ChartTopComponent=Chart",
     "HINT_ChartTopComponent=This is a Chart window"
 })
@@ -73,7 +71,7 @@ public final class JTsChartTopComponent extends TopComponent implements Explorer
     private void initComponents() {
 
         setLayout(new java.awt.BorderLayout());
-    }// </editor-fold>//GEN-END:initComponents
+    } // </editor-fold>//GEN-END:initComponents
     // Variables declaration - do not modify//GEN-BEGIN:variables
     // End of variables declaration//GEN-END:variables
 
@@ -90,28 +88,30 @@ public final class JTsChartTopComponent extends TopComponent implements Explorer
     @Override
     public void componentOpened() {
         ControlNode.onComponentOpened(mgr, getChart());
-//        Sheet.Set properties = Sheet.createPropertiesSet();
-//        properties.put(new Truc());
-//        sheet.put(properties);
-//
-//        sheet.put(jTsChart1.isTitleVisible() ? s1 : s2);
-//
-//        try {
-//            Node bn = new AbstractNode(Children.LEAF) {
-//                @Override
-//                protected Sheet createSheet() {
-//                    return sheet;
-//                }
-//            };
-//            mgr.setRootContext(bn);
-//            mgr.setSelectedNodes(new Node[]{bn});
-//        } catch (Exception ex) {
-//            Exceptions.printStackTrace(ex);
-//        }
+        //        Sheet.Set properties = Sheet.createPropertiesSet();
+        //        properties.put(new Truc());
+        //        sheet.put(properties);
+        //
+        //        sheet.put(jTsChart1.isTitleVisible() ? s1 : s2);
+        //
+        //        try {
+        //            Node bn = new AbstractNode(Children.LEAF) {
+        //                @Override
+        //                protected Sheet createSheet() {
+        //                    return sheet;
+        //                }
+        //            };
+        //            mgr.setRootContext(bn);
+        //            mgr.setSelectedNodes(new Node[]{bn});
+        //        } catch (Exception ex) {
+        //            Exceptions.printStackTrace(ex);
+        //        }
     }
-//    Sheet sheet = Sheet.createDefault();
-//    Sheet.Set s1 = new NodePropertySetBuilder().name("S1").with(String.class).select("Title", "yo!").add().build();
-//    Sheet.Set s2 = new NodePropertySetBuilder().name("S2").with(String.class).select("Autre", "1234567").add().build();
+    //    Sheet sheet = Sheet.createDefault();
+    //    Sheet.Set s1 = new NodePropertySetBuilder().name("S1").with(String.class).select("Title",
+    // "yo!").add().build();
+    //    Sheet.Set s2 = new NodePropertySetBuilder().name("S2").with(String.class).select("Autre",
+    // "1234567").add().build();
 
     @Override
     public JComponent getVisualRepresentation() {
@@ -131,7 +131,8 @@ public final class JTsChartTopComponent extends TopComponent implements Explorer
         result.add(copyBtn);
 
         JPopupMenu menuColorScheme = HasColorSchemeSupport.menuOf(getChart()).getPopupMenu();
-        JButton coloSchemeBtn = DropDownButtonFactory.createDropDownButton(DemetraIcons.COLOR_SWATCH_16, menuColorScheme);
+        JButton coloSchemeBtn =
+                DropDownButtonFactory.createDropDownButton(DemetraIcons.COLOR_SWATCH_16, menuColorScheme);
         coloSchemeBtn.addActionListener(getChart().getActionMap().get(HasColorScheme.APPLY_MAIN_COLOR_SCHEME_ACTION));
         result.add(coloSchemeBtn);
 
@@ -139,8 +140,7 @@ public final class JTsChartTopComponent extends TopComponent implements Explorer
     }
 
     @Override
-    public void setMultiViewCallback(MultiViewElementCallback callback) {
-    }
+    public void setMultiViewCallback(MultiViewElementCallback callback) {}
 
     @Override
     public void componentDeactivated() {
@@ -167,35 +167,36 @@ public final class JTsChartTopComponent extends TopComponent implements Explorer
         return CloseOperationState.STATE_OK;
     }
 
-//    class Truc extends Property<Boolean> {
-//
-//        public Truc() {
-//            super(Boolean.class);
-//        }
-//
-//        @Override
-//        public boolean canRead() {
-//            return true;
-//        }
-//
-//        @Override
-//        public Boolean getValue() throws IllegalAccessException, InvocationTargetException {
-//            return jTsChart1.isTitleVisible();
-//        }
-//
-//        @Override
-//        public boolean canWrite() {
-//            return true;
-//        }
-//
-//        @Override
-//        public void setValue(Boolean val) throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
-//            jTsChart1.setTitleVisible(val);
-//            sheet.remove("S1");
-//            sheet.remove("S2");
-//            sheet.put(jTsChart1.isTitleVisible() ? s1 : s2);
-//        }
-//    }
+    //    class Truc extends Property<Boolean> {
+    //
+    //        public Truc() {
+    //            super(Boolean.class);
+    //        }
+    //
+    //        @Override
+    //        public boolean canRead() {
+    //            return true;
+    //        }
+    //
+    //        @Override
+    //        public Boolean getValue() throws IllegalAccessException, InvocationTargetException {
+    //            return jTsChart1.isTitleVisible();
+    //        }
+    //
+    //        @Override
+    //        public boolean canWrite() {
+    //            return true;
+    //        }
+    //
+    //        @Override
+    //        public void setValue(Boolean val) throws IllegalAccessException, IllegalArgumentException,
+    // InvocationTargetException {
+    //            jTsChart1.setTitleVisible(val);
+    //            sheet.remove("S1");
+    //            sheet.remove("S2");
+    //            sheet.put(jTsChart1.isTitleVisible() ? s1 : s2);
+    //        }
+    //    }
     @Override
     public void componentClosed() {
         mgr.setRootContext(Node.EMPTY);

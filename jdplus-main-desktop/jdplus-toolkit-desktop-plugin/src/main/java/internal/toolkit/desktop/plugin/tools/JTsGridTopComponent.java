@@ -4,6 +4,11 @@
  */
 package internal.toolkit.desktop.plugin.tools;
 
+import static jdplus.toolkit.desktop.plugin.components.JTsGrid.REVERSE_ACTION;
+import static jdplus.toolkit.desktop.plugin.components.JTsGrid.TRANSPOSE_ACTION;
+
+import java.awt.*;
+import javax.swing.*;
 import jdplus.toolkit.desktop.plugin.DemetraIcons;
 import jdplus.toolkit.desktop.plugin.components.JTsGrid;
 import jdplus.toolkit.desktop.plugin.components.parts.HasTsCollection;
@@ -25,28 +30,19 @@ import org.openide.windows.Mode;
 import org.openide.windows.TopComponent;
 import org.openide.windows.WindowManager;
 
-import javax.swing.*;
-import java.awt.*;
-
-import static jdplus.toolkit.desktop.plugin.components.JTsGrid.REVERSE_ACTION;
-import static jdplus.toolkit.desktop.plugin.components.JTsGrid.TRANSPOSE_ACTION;
-
 /**
  * Top component which displays something.
  */
-@ConvertAsProperties(dtd = "-//ec.nbdemetra.ui.tools//Grid//EN",
-        autostore = false)
-@TopComponent.Description(preferredID = "GridTopComponent",
-        //iconBase="SET/PATH/TO/ICON/HERE", 
+@ConvertAsProperties(dtd = "-//ec.nbdemetra.ui.tools//Grid//EN", autostore = false)
+@TopComponent.Description(
+        preferredID = "GridTopComponent",
+        // iconBase="SET/PATH/TO/ICON/HERE",
         persistenceType = TopComponent.PERSISTENCE_ONLY_OPENED)
 @TopComponent.Registration(mode = "tsnavigator", openAtStartup = false)
 @ActionID(category = "Window", id = JTsGridTopComponent.ID)
 @ActionReference(path = "Menu/Tools/Container", position = 200)
 @TopComponent.OpenActionRegistration(displayName = "#CTL_GridAction")
-@Messages({
-        "CTL_GridAction=Grid",
-        "CTL_GridTopComponent=Grid",
-        "HINT_GridTopComponent=This is a Grid window"
+@Messages({"CTL_GridAction=Time Series Grid", "CTL_GridTopComponent=Grid", "HINT_GridTopComponent=This is a Grid window"
 })
 public final class JTsGridTopComponent extends TopComponent implements ExplorerManager.Provider, MultiViewElement {
 
@@ -72,7 +68,7 @@ public final class JTsGridTopComponent extends TopComponent implements ExplorerM
     private void initComponents() {
 
         setLayout(new java.awt.BorderLayout());
-    }// </editor-fold>//GEN-END:initComponents
+    } // </editor-fold>//GEN-END:initComponents
     // Variables declaration - do not modify//GEN-BEGIN:variables
     // End of variables declaration//GEN-END:variables
 
@@ -131,8 +127,7 @@ public final class JTsGridTopComponent extends TopComponent implements ExplorerM
     }
 
     @Override
-    public void setMultiViewCallback(MultiViewElementCallback callback) {
-    }
+    public void setMultiViewCallback(MultiViewElementCallback callback) {}
 
     @Override
     public void componentDeactivated() {

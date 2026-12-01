@@ -15,6 +15,10 @@ import org.junit.jupiter.api.condition.OS;
  * <p>
  * NbModuleSuite creates its tests at runtime, which the JUnit Vintage engine cannot report,
  * so the suite is executed explicitly here.
+ * <p>
+ * On macOS, invoke registered actions through the API rather than native menus.
+ * For transient dialogs such as Search Everywhere, activate the main window and wait
+ * for UI events to settle first: focus changes can close the dialog before Jemmy finds it.
  */
 class ApplicationTest {
 

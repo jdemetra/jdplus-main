@@ -4,12 +4,13 @@
  */
 package internal.toolkit.desktop.plugin.tsproviders;
 
-import jdplus.toolkit.desktop.plugin.TsManager;
-import jdplus.toolkit.desktop.plugin.components.JTsChart;
-import jdplus.toolkit.desktop.plugin.components.parts.HasTsCollection.TsUpdateMode;
+import java.util.Optional;
 import jdplus.toolkit.base.api.timeseries.TsCollection;
 import jdplus.toolkit.base.api.timeseries.TsInformationType;
 import jdplus.toolkit.base.tsp.DataSet;
+import jdplus.toolkit.desktop.plugin.TsManager;
+import jdplus.toolkit.desktop.plugin.components.JTsChart;
+import jdplus.toolkit.desktop.plugin.components.parts.HasTsCollection.TsUpdateMode;
 import nbbrd.design.ClassNameConstant;
 import org.netbeans.api.settings.ConvertAsProperties;
 import org.openide.awt.ActionID;
@@ -17,25 +18,22 @@ import org.openide.awt.ActionReference;
 import org.openide.util.*;
 import org.openide.windows.TopComponent;
 
-import java.util.Optional;
-
 /**
  * Top component which displays something.
  */
-@ConvertAsProperties(dtd = "-//ec.nbdemetra.ui//PreviewTss//EN",
-        autostore = false)
-@TopComponent.Description(preferredID = "PreviewTssTopComponent",
-        //iconBase="SET/PATH/TO/ICON/HERE", 
+@ConvertAsProperties(dtd = "-//ec.nbdemetra.ui//PreviewTss//EN", autostore = false)
+@TopComponent.Description(
+        preferredID = "PreviewTssTopComponent",
+        // iconBase="SET/PATH/TO/ICON/HERE",
         persistenceType = TopComponent.PERSISTENCE_ALWAYS)
 @TopComponent.Registration(mode = "explorer", openAtStartup = false)
 @ActionID(category = "Window", id = PreviewTssTopComponent.ID)
 @ActionReference(path = "Menu/Window", position = 301)
-@TopComponent.OpenActionRegistration(displayName = "#CTL_PreviewTssAction",
-        preferredID = "PreviewTssTopComponent")
+@TopComponent.OpenActionRegistration(displayName = "#CTL_PreviewTssAction", preferredID = "PreviewTssTopComponent")
 @NbBundle.Messages({
-        "CTL_PreviewTssAction=Preview TimeSeries",
-        "CTL_PreviewTssTopComponent=Preview Window",
-        "HINT_PreviewTssTopComponent=This is a Preview window"
+    "CTL_PreviewTssAction=Preview Time Series",
+    "CTL_PreviewTssTopComponent=Preview Window",
+    "HINT_PreviewTssTopComponent=This is a Preview window"
 })
 public final class PreviewTssTopComponent extends TopComponent implements LookupListener {
 
@@ -65,25 +63,21 @@ public final class PreviewTssTopComponent extends TopComponent implements Lookup
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
-        layout.setHorizontalGroup(
-                layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGap(0, 680, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(layout.createSequentialGroup()
-                                        .addGap(0, 0, 0)
-                                        .addComponent(jTsChart1, javax.swing.GroupLayout.DEFAULT_SIZE, 680, Short.MAX_VALUE)
-                                        .addGap(0, 0, 0)))
-        );
-        layout.setVerticalGroup(
-                layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGap(0, 420, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(layout.createSequentialGroup()
-                                        .addGap(0, 0, 0)
-                                        .addComponent(jTsChart1, javax.swing.GroupLayout.DEFAULT_SIZE, 420, Short.MAX_VALUE)
-                                        .addGap(0, 0, 0)))
-        );
-    }// </editor-fold>//GEN-END:initComponents
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGap(0, 680, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                                .addGap(0, 0, 0)
+                                .addComponent(jTsChart1, javax.swing.GroupLayout.DEFAULT_SIZE, 680, Short.MAX_VALUE)
+                                .addGap(0, 0, 0))));
+        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGap(0, 420, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                                .addGap(0, 0, 0)
+                                .addComponent(jTsChart1, javax.swing.GroupLayout.DEFAULT_SIZE, 420, Short.MAX_VALUE)
+                                .addGap(0, 0, 0))));
+    } // </editor-fold>//GEN-END:initComponents
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private JTsChart jTsChart1;
@@ -99,7 +93,6 @@ public final class PreviewTssTopComponent extends TopComponent implements Lookup
     public void componentClosed() {
         lookupResult.removeLookupListener(this);
         lookupResult = null;
-
     }
 
     void writeProperties(java.util.Properties p) {
@@ -117,17 +110,13 @@ public final class PreviewTssTopComponent extends TopComponent implements Lookup
     @Override
     public void resultChanged(LookupEvent le) {
         if (le.getSource().equals(lookupResult)) {
-            jTsChart1.setTsCollection(
-                    lookupResult
-                            .allInstances()
-                            .stream()
-                            .filter(o -> o instanceof SeriesNode)
-                            .map(o -> o.getLookup().lookup(DataSet.class))
-                            .map(o -> TsManager.get().getTs(o, TsInformationType.None))
-                            .filter(Optional::isPresent)
-                            .map(Optional::orElseThrow)
-                            .collect(TsCollection.toTsCollection())
-            );
+            jTsChart1.setTsCollection(lookupResult.allInstances().stream()
+                    .filter(o -> o instanceof SeriesNode)
+                    .map(o -> o.getLookup().lookup(DataSet.class))
+                    .map(o -> TsManager.get().getTs(o, TsInformationType.None))
+                    .filter(Optional::isPresent)
+                    .map(Optional::orElseThrow)
+                    .collect(TsCollection.toTsCollection()));
         }
     }
 }

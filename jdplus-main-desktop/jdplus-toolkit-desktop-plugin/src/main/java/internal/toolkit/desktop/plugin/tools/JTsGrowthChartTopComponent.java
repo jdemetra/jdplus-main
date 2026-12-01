@@ -4,11 +4,10 @@
  */
 package internal.toolkit.desktop.plugin.tools;
 
-import jdplus.toolkit.desktop.plugin.nodes.ControlNode;
-import jdplus.toolkit.desktop.plugin.components.JTsGrowthChart;
-import jdplus.toolkit.desktop.plugin.tools.ToolsPersistence;
 import java.awt.BorderLayout;
-
+import jdplus.toolkit.desktop.plugin.components.JTsGrowthChart;
+import jdplus.toolkit.desktop.plugin.nodes.ControlNode;
+import jdplus.toolkit.desktop.plugin.tools.ToolsPersistence;
 import nbbrd.design.ClassNameConstant;
 import org.netbeans.api.settings.ConvertAsProperties;
 import org.openide.awt.ActionID;
@@ -16,25 +15,25 @@ import org.openide.awt.ActionReference;
 import org.openide.explorer.ExplorerManager;
 import org.openide.explorer.ExplorerUtils;
 import org.openide.nodes.Node;
-import org.openide.windows.TopComponent;
 import org.openide.util.NbBundle.Messages;
 import org.openide.windows.Mode;
+import org.openide.windows.TopComponent;
 import org.openide.windows.WindowManager;
 
 /**
  * Top component which displays something.
  */
-@ConvertAsProperties(dtd = "-//ec.nbdemetra.ui.tools//GrowthChart//EN",
-        autostore = false)
-@TopComponent.Description(preferredID = "GrowthChartTopComponent",
-        //iconBase="SET/PATH/TO/ICON/HERE", 
+@ConvertAsProperties(dtd = "-//ec.nbdemetra.ui.tools//GrowthChart//EN", autostore = false)
+@TopComponent.Description(
+        preferredID = "GrowthChartTopComponent",
+        // iconBase="SET/PATH/TO/ICON/HERE",
         persistenceType = TopComponent.PERSISTENCE_ONLY_OPENED)
 @TopComponent.Registration(mode = "output", openAtStartup = false)
 @ActionID(category = "Window", id = JTsGrowthChartTopComponent.ID)
 @ActionReference(path = "Menu/Tools/Container", position = 300)
 @TopComponent.OpenActionRegistration(displayName = "#CTL_GrowthChartAction")
 @Messages({
-    "CTL_GrowthChartAction=GrowthChart",
+    "CTL_GrowthChartAction=Time Series Growth Chart",
     "CTL_GrowthChartTopComponent=GrowthChart",
     "HINT_GrowthChartTopComponent=This is a GrowthChart window"
 })
@@ -71,7 +70,7 @@ public final class JTsGrowthChartTopComponent extends TopComponent implements Ex
     private void initComponents() {
 
         setLayout(new java.awt.BorderLayout());
-    }// </editor-fold>//GEN-END:initComponents
+    } // </editor-fold>//GEN-END:initComponents
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     // End of variables declaration//GEN-END:variables

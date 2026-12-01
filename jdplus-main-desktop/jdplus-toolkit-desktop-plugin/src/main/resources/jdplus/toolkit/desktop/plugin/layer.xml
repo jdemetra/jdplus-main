@@ -37,9 +37,23 @@ Examples: https://github.com/apache/netbeans/blob/master/platform/core.ui/src/or
         <file name="GoTo_hidden"/>
         <folder name="Tools">
             <file name="org-netbeans-modules-templates-actions-TemplatesAction.shadow_hidden"/>
+            <folder name="Container">
+                <file name="internal-toolkit-desktop-plugin-tools-JTsChartTopComponent.shadow">
+                    <attr name="searchKeywords" bundlevalue="jdplus.toolkit.desktop.plugin.Bundle#SearchKeywords_Chart"/>
+                </file>
+                <file name="internal-toolkit-desktop-plugin-tools-JTsGridTopComponent.shadow">
+                    <attr name="searchKeywords" bundlevalue="jdplus.toolkit.desktop.plugin.Bundle#SearchKeywords_Grid"/>
+                </file>
+                <file name="internal-toolkit-desktop-plugin-tools-JTsTableTopComponent.shadow">
+                    <attr name="searchKeywords" bundlevalue="jdplus.toolkit.desktop.plugin.Bundle#SearchKeywords_List"/>
+                </file>
+            </folder>
         </folder>
         <folder name="Window">
             <file name="org-netbeans-modules-favorites-View.shadow_hidden"/>
+            <file name="internal-toolkit-desktop-plugin-tsproviders-ProvidersTopComponent.shadow">
+                <attr name="searchKeywords" bundlevalue="jdplus.toolkit.desktop.plugin.Bundle#SearchKeywords_DataSources"/>
+            </file>
             <folder name="Web_hidden"/>
             <folder name="Tools_hidden"/>
             <file name="org-netbeans-core-windows-actions-GlobalPropertiesAction.shadow">
@@ -49,6 +63,9 @@ Examples: https://github.com/apache/netbeans/blob/master/platform/core.ui/src/or
         </folder>
         <folder name="Help">
             <file name="org-netbeans-modules-autoupdate-ui-actions-CheckForUpdatesAction.shadow_hidden"/>
+            <file name="internal-toolkit-desktop-plugin-actions-BrowseOnlineDocAction.shadow">
+                <attr name="searchKeywords" bundlevalue="jdplus.toolkit.desktop.plugin.Bundle#SearchKeywords_Documentation"/>
+            </file>
         </folder>
     </folder>
 
