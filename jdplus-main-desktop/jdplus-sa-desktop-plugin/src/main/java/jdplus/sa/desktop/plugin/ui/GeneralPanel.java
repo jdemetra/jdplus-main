@@ -4,13 +4,6 @@
  */
 package jdplus.sa.desktop.plugin.ui;
 
-import jdplus.toolkit.desktop.plugin.DemetraIcons;
-import jdplus.toolkit.desktop.plugin.actions.Resetable;
-import jdplus.toolkit.desktop.plugin.nodes.AbstractNodeBuilder;
-import jdplus.toolkit.desktop.plugin.nodes.NamedServiceNode;
-import jdplus.sa.desktop.plugin.output.OutputFactoryBuddy;
-import jdplus.sa.base.api.EstimationPolicyType;
-import jdplus.sa.base.api.SaSpecification;
 import ec.util.list.swing.JListSelection;
 import java.awt.Dimension;
 import java.awt.Image;
@@ -20,6 +13,13 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
 import javax.swing.border.EmptyBorder;
+import jdplus.sa.base.api.EstimationPolicyType;
+import jdplus.sa.base.api.SaSpecification;
+import jdplus.sa.desktop.plugin.output.OutputFactoryBuddy;
+import jdplus.toolkit.desktop.plugin.DemetraIcons;
+import jdplus.toolkit.desktop.plugin.actions.Resetable;
+import jdplus.toolkit.desktop.plugin.nodes.AbstractNodeBuilder;
+import jdplus.toolkit.desktop.plugin.nodes.NamedServiceNode;
 import org.openide.DialogDisplayer;
 import org.openide.NotifyDescriptor;
 import org.openide.awt.DropDownButtonFactory;
@@ -37,13 +37,12 @@ final class GeneralPanel extends javax.swing.JPanel {
 
     private final JListSelection<String> fieldSelectionComponent = new JListSelection<>();
 
-    private EstimationPolicyType[] types = {EstimationPolicyType.Complete,
-        EstimationPolicyType.FreeParameters,
-        EstimationPolicyType.None};
+    private EstimationPolicyType[] types = {
+        EstimationPolicyType.Complete, EstimationPolicyType.FreeParameters, EstimationPolicyType.None
+    };
 
     private ExplorerManager getOutputsExplorerManager() {
         return ((ExplorerManager.Provider) outputsPanel).getExplorerManager();
-
     }
 
     GeneralPanel(GeneralOptionsPanelController controller) {
@@ -87,101 +86,192 @@ final class GeneralPanel extends javax.swing.JPanel {
         resetOutput = new javax.swing.JButton();
         outputsView = new org.openide.explorer.view.OutlineView("Outputs");
 
-        lastYearsPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.lastYearsPanel.border.title"))); // NOI18N
+        lastYearsPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(org.openide.util.NbBundle.getMessage(
+                GeneralPanel.class, "GeneralPanel.lastYearsPanel.border.title"))); // NOI18N
 
-        org.openide.awt.Mnemonics.setLocalizedText(spectralLabel, org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.spectralLabel.text")); // NOI18N
+        org.openide.awt.Mnemonics.setLocalizedText(
+                spectralLabel,
+                org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.spectralLabel.text")); // NOI18N
 
         spectralLength.setModel(new javax.swing.SpinnerNumberModel());
 
-        org.openide.awt.Mnemonics.setLocalizedText(seasonalityLabel, org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.seasonalityLabel.text")); // NOI18N
+        org.openide.awt.Mnemonics.setLocalizedText(
+                seasonalityLabel,
+                org.openide.util.NbBundle.getMessage(
+                        GeneralPanel.class, "GeneralPanel.seasonalityLabel.text")); // NOI18N
 
         seasonalityLength.setModel(new javax.swing.SpinnerNumberModel(10, 4, null, 1));
 
-        org.openide.awt.Mnemonics.setLocalizedText(stabilityLabel, org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.stabilityLabel.text")); // NOI18N
+        org.openide.awt.Mnemonics.setLocalizedText(
+                stabilityLabel,
+                org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.stabilityLabel.text")); // NOI18N
 
         stabilityLength.setModel(new javax.swing.SpinnerNumberModel(8, 4, null, 1));
 
-        org.openide.awt.Mnemonics.setLocalizedText(combinedSeasonality, org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.combinedSeasonality.text")); // NOI18N
-        combinedSeasonality.setToolTipText(org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.combinedSeasonality.toolTipText")); // NOI18N
+        org.openide.awt.Mnemonics.setLocalizedText(
+                combinedSeasonality,
+                org.openide.util.NbBundle.getMessage(
+                        GeneralPanel.class, "GeneralPanel.combinedSeasonality.text")); // NOI18N
+        combinedSeasonality.setToolTipText(org.openide.util.NbBundle.getMessage(
+                GeneralPanel.class, "GeneralPanel.combinedSeasonality.toolTipText")); // NOI18N
 
         combinedSeasonalityLast.setModel(new javax.swing.SpinnerNumberModel(3, 3, 6, 1));
 
         javax.swing.GroupLayout lastYearsPanelLayout = new javax.swing.GroupLayout(lastYearsPanel);
         lastYearsPanel.setLayout(lastYearsPanelLayout);
-        lastYearsPanelLayout.setHorizontalGroup(
-            lastYearsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(lastYearsPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(lastYearsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(spectralLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(lastYearsPanelLayout.createSequentialGroup()
-                        .addComponent(stabilityLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(seasonalityLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(combinedSeasonality, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(lastYearsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, lastYearsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(stabilityLength, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(seasonalityLength)
-                        .addComponent(combinedSeasonalityLast))
-                    .addComponent(spectralLength, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(53, 53, 53))
-        );
-        lastYearsPanelLayout.setVerticalGroup(
-            lastYearsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(lastYearsPanelLayout.createSequentialGroup()
-                .addGap(0, 6, Short.MAX_VALUE)
-                .addGroup(lastYearsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(spectralLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(spectralLength, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(lastYearsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(seasonalityLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(seasonalityLength))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(lastYearsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(combinedSeasonality, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(combinedSeasonalityLast))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(lastYearsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(stabilityLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(stabilityLength, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap())
-        );
+        lastYearsPanelLayout.setHorizontalGroup(lastYearsPanelLayout
+                .createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(lastYearsPanelLayout
+                        .createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(lastYearsPanelLayout
+                                .createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(
+                                        spectralLabel,
+                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                        Short.MAX_VALUE)
+                                .addGroup(lastYearsPanelLayout
+                                        .createSequentialGroup()
+                                        .addComponent(
+                                                stabilityLabel,
+                                                javax.swing.GroupLayout.PREFERRED_SIZE,
+                                                92,
+                                                javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(0, 0, Short.MAX_VALUE))
+                                .addComponent(
+                                        seasonalityLabel,
+                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                        Short.MAX_VALUE)
+                                .addComponent(
+                                        combinedSeasonality,
+                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                        Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(lastYearsPanelLayout
+                                .createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(
+                                        javax.swing.GroupLayout.Alignment.TRAILING,
+                                        lastYearsPanelLayout
+                                                .createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                                .addComponent(
+                                                        stabilityLength,
+                                                        javax.swing.GroupLayout.PREFERRED_SIZE,
+                                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                                        javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(seasonalityLength)
+                                                .addComponent(combinedSeasonalityLast))
+                                .addComponent(
+                                        spectralLength,
+                                        javax.swing.GroupLayout.Alignment.TRAILING,
+                                        javax.swing.GroupLayout.PREFERRED_SIZE,
+                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                        javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(53, 53, 53)));
+        lastYearsPanelLayout.setVerticalGroup(lastYearsPanelLayout
+                .createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(lastYearsPanelLayout
+                        .createSequentialGroup()
+                        .addGap(0, 6, Short.MAX_VALUE)
+                        .addGroup(lastYearsPanelLayout
+                                .createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(
+                                        spectralLabel,
+                                        javax.swing.GroupLayout.PREFERRED_SIZE,
+                                        22,
+                                        javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(
+                                        spectralLength,
+                                        javax.swing.GroupLayout.PREFERRED_SIZE,
+                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                        javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(lastYearsPanelLayout
+                                .createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(
+                                        seasonalityLabel,
+                                        javax.swing.GroupLayout.PREFERRED_SIZE,
+                                        22,
+                                        javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(seasonalityLength))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(lastYearsPanelLayout
+                                .createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(
+                                        combinedSeasonality,
+                                        javax.swing.GroupLayout.PREFERRED_SIZE,
+                                        22,
+                                        javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(combinedSeasonalityLast))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(lastYearsPanelLayout
+                                .createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(
+                                        stabilityLabel,
+                                        javax.swing.GroupLayout.PREFERRED_SIZE,
+                                        22,
+                                        javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(
+                                        stabilityLength,
+                                        javax.swing.GroupLayout.PREFERRED_SIZE,
+                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                        javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addContainerGap()));
 
-        saPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.saPanel.border.title"))); // NOI18N
+        saPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(org.openide.util.NbBundle.getMessage(
+                GeneralPanel.class, "GeneralPanel.saPanel.border.title"))); // NOI18N
         saPanel.setLayout(new javax.swing.BoxLayout(saPanel, javax.swing.BoxLayout.LINE_AXIS));
 
-        org.openide.awt.Mnemonics.setLocalizedText(defaultSpecLabel, org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.defaultSpecLabel.text")); // NOI18N
+        org.openide.awt.Mnemonics.setLocalizedText(
+                defaultSpecLabel,
+                org.openide.util.NbBundle.getMessage(
+                        GeneralPanel.class, "GeneralPanel.defaultSpecLabel.text")); // NOI18N
         defaultSpecLabel.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 10, 1, 20));
         saPanel.add(defaultSpecLabel);
 
-        org.openide.awt.Mnemonics.setLocalizedText(specButton, org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.specButton.text")); // NOI18N
+        org.openide.awt.Mnemonics.setLocalizedText(
+                specButton,
+                org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.specButton.text")); // NOI18N
         saPanel.add(specButton);
 
-        org.openide.awt.Mnemonics.setLocalizedText(selectedSpecLabel, org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.selectedSpecLabel.text")); // NOI18N
+        org.openide.awt.Mnemonics.setLocalizedText(
+                selectedSpecLabel,
+                org.openide.util.NbBundle.getMessage(
+                        GeneralPanel.class, "GeneralPanel.selectedSpecLabel.text")); // NOI18N
         selectedSpecLabel.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 20, 1, 1));
         saPanel.add(selectedSpecLabel);
 
-        revisionHistoryPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.revisionHistoryPanel.border.title"))); // NOI18N
-        revisionHistoryPanel.setLayout(new javax.swing.BoxLayout(revisionHistoryPanel, javax.swing.BoxLayout.LINE_AXIS));
+        revisionHistoryPanel.setBorder(
+                javax.swing.BorderFactory.createTitledBorder(org.openide.util.NbBundle.getMessage(
+                        GeneralPanel.class, "GeneralPanel.revisionHistoryPanel.border.title"))); // NOI18N
+        revisionHistoryPanel.setLayout(
+                new javax.swing.BoxLayout(revisionHistoryPanel, javax.swing.BoxLayout.LINE_AXIS));
 
-        org.openide.awt.Mnemonics.setLocalizedText(estimationLabel, org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.estimationLabel.text")); // NOI18N
+        org.openide.awt.Mnemonics.setLocalizedText(
+                estimationLabel,
+                org.openide.util.NbBundle.getMessage(
+                        GeneralPanel.class, "GeneralPanel.estimationLabel.text")); // NOI18N
         estimationLabel.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 10, 1, 20));
         revisionHistoryPanel.add(estimationLabel);
 
         revisionHistoryPanel.add(estimationPolicyComboBox);
 
-        outputsPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.outputsPanel.border.title"))); // NOI18N
+        outputsPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(org.openide.util.NbBundle.getMessage(
+                GeneralPanel.class, "GeneralPanel.outputsPanel.border.title"))); // NOI18N
         outputsPanel.setName(""); // NOI18N
 
         jToolBar1.setOrientation(javax.swing.SwingConstants.VERTICAL);
         jToolBar1.setRollover(true);
 
-        editOutput.setIcon(new javax.swing.ImageIcon(getClass().getResource("/jdplus/toolkit/desktop/plugin/icons/preferences-system_16x16.png"))); // NOI18N
-        org.openide.awt.Mnemonics.setLocalizedText(editOutput, org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.editOutput.text")); // NOI18N
-        editOutput.setActionCommand(org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.editOutput.actionCommand")); // NOI18N
+        editOutput.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/jdplus/toolkit/desktop/plugin/icons/preferences-system_16x16.png"))); // NOI18N
+        org.openide.awt.Mnemonics.setLocalizedText(
+                editOutput,
+                org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.editOutput.text")); // NOI18N
+        editOutput.setActionCommand(org.openide.util.NbBundle.getMessage(
+                GeneralPanel.class, "GeneralPanel.editOutput.actionCommand")); // NOI18N
         editOutput.setFocusable(false);
         editOutput.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         editOutput.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
@@ -192,9 +282,13 @@ final class GeneralPanel extends javax.swing.JPanel {
         });
         jToolBar1.add(editOutput);
 
-        resetOutput.setIcon(new javax.swing.ImageIcon(getClass().getResource("/jdplus/toolkit/desktop/plugin/icons/reset_16x16.png"))); // NOI18N
-        org.openide.awt.Mnemonics.setLocalizedText(resetOutput, org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.resetOutput.text")); // NOI18N
-        resetOutput.setActionCommand(org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.resetOutput.actionCommand")); // NOI18N
+        resetOutput.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/jdplus/toolkit/desktop/plugin/icons/reset_16x16.png"))); // NOI18N
+        org.openide.awt.Mnemonics.setLocalizedText(
+                resetOutput,
+                org.openide.util.NbBundle.getMessage(GeneralPanel.class, "GeneralPanel.resetOutput.text")); // NOI18N
+        resetOutput.setActionCommand(org.openide.util.NbBundle.getMessage(
+                GeneralPanel.class, "GeneralPanel.resetOutput.actionCommand")); // NOI18N
         resetOutput.setFocusable(false);
         resetOutput.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         resetOutput.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
@@ -211,61 +305,107 @@ final class GeneralPanel extends javax.swing.JPanel {
 
         javax.swing.GroupLayout outputsPanelLayout = new javax.swing.GroupLayout(outputsPanel);
         outputsPanel.setLayout(outputsPanelLayout);
-        outputsPanelLayout.setHorizontalGroup(
-            outputsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(outputsPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(outputsView, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jToolBar1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-        );
-        outputsPanelLayout.setVerticalGroup(
-            outputsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(outputsPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(outputsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(outputsPanelLayout.createSequentialGroup()
-                        .addComponent(jToolBar1, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 79, Short.MAX_VALUE))
-                    .addComponent(outputsView, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                .addContainerGap())
-        );
+        outputsPanelLayout.setHorizontalGroup(outputsPanelLayout
+                .createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(outputsPanelLayout
+                        .createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(outputsView, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(
+                                jToolBar1,
+                                javax.swing.GroupLayout.PREFERRED_SIZE,
+                                javax.swing.GroupLayout.DEFAULT_SIZE,
+                                javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap()));
+        outputsPanelLayout.setVerticalGroup(outputsPanelLayout
+                .createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(outputsPanelLayout
+                        .createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(outputsPanelLayout
+                                .createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(outputsPanelLayout
+                                        .createSequentialGroup()
+                                        .addComponent(
+                                                jToolBar1,
+                                                javax.swing.GroupLayout.PREFERRED_SIZE,
+                                                58,
+                                                javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(0, 79, Short.MAX_VALUE))
+                                .addComponent(outputsView, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                        .addContainerGap()));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(revisionHistoryPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(saPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 424, Short.MAX_VALUE)
-                    .addComponent(lastYearsPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(outputsPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap())
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(lastYearsPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(saPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(revisionHistoryPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(outputsPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
-        );
-    }// </editor-fold>//GEN-END:initComponents
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(
+                                        revisionHistoryPanel,
+                                        javax.swing.GroupLayout.Alignment.TRAILING,
+                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                        Short.MAX_VALUE)
+                                .addComponent(
+                                        saPanel,
+                                        javax.swing.GroupLayout.Alignment.TRAILING,
+                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                        424,
+                                        Short.MAX_VALUE)
+                                .addComponent(
+                                        lastYearsPanel,
+                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                        Short.MAX_VALUE)
+                                .addComponent(
+                                        outputsPanel,
+                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                        javax.swing.GroupLayout.DEFAULT_SIZE,
+                                        Short.MAX_VALUE))
+                        .addContainerGap()));
+        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                        .addComponent(
+                                lastYearsPanel,
+                                javax.swing.GroupLayout.PREFERRED_SIZE,
+                                javax.swing.GroupLayout.DEFAULT_SIZE,
+                                javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(
+                                saPanel,
+                                javax.swing.GroupLayout.PREFERRED_SIZE,
+                                51,
+                                javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(
+                                revisionHistoryPanel,
+                                javax.swing.GroupLayout.PREFERRED_SIZE,
+                                54,
+                                javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(
+                                outputsPanel,
+                                javax.swing.GroupLayout.DEFAULT_SIZE,
+                                javax.swing.GroupLayout.DEFAULT_SIZE,
+                                Short.MAX_VALUE)
+                        .addContainerGap()));
+    } // </editor-fold>//GEN-END:initComponents
 
-    private void editDiagnosticActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editDiagnosticActionPerformed
-        if (getOutputsExplorerManager().getSelectedNodes() != null && getOutputsExplorerManager().getSelectedNodes().length != 0) {
-            getOutputsExplorerManager().getSelectedNodes()[0].getPreferredAction().actionPerformed(evt);
+    private void editDiagnosticActionPerformed(
+            java.awt.event.ActionEvent evt) { // GEN-FIRST:event_editDiagnosticActionPerformed
+        if (getOutputsExplorerManager().getSelectedNodes() != null
+                && getOutputsExplorerManager().getSelectedNodes().length != 0) {
+            getOutputsExplorerManager()
+                    .getSelectedNodes()[0]
+                    .getPreferredAction()
+                    .actionPerformed(evt);
         }
-    }//GEN-LAST:event_editDiagnosticActionPerformed
+    } // GEN-LAST:event_editDiagnosticActionPerformed
 
-    private void resetDiagnosticActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_resetDiagnosticActionPerformed
+    private void resetDiagnosticActionPerformed(
+            java.awt.event.ActionEvent evt) { // GEN-FIRST:event_resetDiagnosticActionPerformed
         Node[] sel = getOutputsExplorerManager().getSelectedNodes();
         if (sel == null || sel.length == 0) {
             return;
@@ -275,11 +415,12 @@ final class GeneralPanel extends javax.swing.JPanel {
         if (r == null) {
             return;
         }
-        NotifyDescriptor d = new NotifyDescriptor.Confirmation("Would you like to reset to default values ?", "Reset", NotifyDescriptor.YES_NO_OPTION);
+        NotifyDescriptor d = new NotifyDescriptor.Confirmation(
+                "Would you like to reset to default values ?", "Reset", NotifyDescriptor.YES_NO_OPTION);
         if (DialogDisplayer.getDefault().notify(d) == NotifyDescriptor.YES_OPTION) {
             r.reset();
         }
-    }//GEN-LAST:event_resetDiagnosticActionPerformed
+    } // GEN-LAST:event_resetDiagnosticActionPerformed
 
     void load() {
         DemetraSaUI saui = DemetraSaUI.get();
@@ -292,11 +433,13 @@ final class GeneralPanel extends javax.swing.JPanel {
         estimationPolicyComboBox.setSelectedItem(saui.getEstimationPolicyType());
 
         specComponent.setSpecification(saui.getDefaultSaSpec());
-        selectedSpecLabel.setText(saui.getDefaultSaSpec() == null ? "" : saui.getDefaultSaSpec().display());
+        selectedSpecLabel.setText(
+                saui.getDefaultSaSpec() == null ? "" : saui.getDefaultSaSpec().display());
 
         AbstractNodeBuilder root = new AbstractNodeBuilder()
-                .name("Ouputs")
-                .add(Lookup.getDefault().lookupAll(OutputFactoryBuddy.class).stream().map(NamedServiceNode::new));
+                .name("Outputs")
+                .add(Lookup.getDefault().lookupAll(OutputFactoryBuddy.class).stream()
+                        .map(NamedServiceNode::new));
         getOutputsExplorerManager().setRootContext(root.build());
     }
 
@@ -311,7 +454,7 @@ final class GeneralPanel extends javax.swing.JPanel {
         ui.setEstimationPolicyType((EstimationPolicyType) estimationPolicyComboBox.getSelectedItem());
         ui.setDefaultSaSpec(specComponent.getSpecification());
 
-//        NamedServiceNode.storeAll(getDiagnosticsExplorerManager());
+        //        NamedServiceNode.storeAll(getDiagnosticsExplorerManager());
     }
 
     boolean valid() {
@@ -353,8 +496,8 @@ final class GeneralPanel extends javax.swing.JPanel {
             }
         });
     }
-    
-        private static final class ExtPanel extends JPanel implements ExplorerManager.Provider {
+
+    private static final class ExtPanel extends JPanel implements ExplorerManager.Provider {
 
         private final ExplorerManager em = new ExplorerManager();
 
@@ -363,5 +506,4 @@ final class GeneralPanel extends javax.swing.JPanel {
             return em;
         }
     }
-
 }
