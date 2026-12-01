@@ -2,9 +2,12 @@ package jdplus.main.desktop.bin;
 
 import java.util.logging.Level;
 import junit.framework.Test;
+import org.netbeans.jellytools.MainWindowOperator;
 import org.netbeans.jellytools.NbDialogOperator;
 import org.netbeans.jellytools.TopComponentOperator;
+import org.netbeans.jellytools.actions.Action;
 import org.netbeans.jellytools.actions.ActionNoBlock;
+import org.netbeans.jemmy.EventTool;
 import org.netbeans.jemmy.operators.JListOperator;
 import org.netbeans.jemmy.operators.JTextFieldOperator;
 import org.netbeans.junit.NbModuleSuite;
@@ -37,7 +40,11 @@ public class ApplicationScenario extends NbTestCase {
     }
 
     public void testActionSearch() {
-        new ActionNoBlock("Tools|Search Everywhere", null).performMenu();
+        MainWindowOperator.getDefault().activate();
+        new EventTool().waitNoEvent(500);
+        // Avoid native-menu activation and focus changes on macOS.
+        new Action(null, null, "Actions/Tools/internal-toolkit-desktop-plugin-search-SearchEverywhereAction.instance")
+                .performAPI();
         NbDialogOperator search = new NbDialogOperator("Search Everywhere");
         JTextFieldOperator query = new JTextFieldOperator(search);
         JListOperator results = new JListOperator(search);
