@@ -16,12 +16,22 @@
  */
 package internal.toolkit.desktop.plugin.components;
 
+import static internal.toolkit.desktop.plugin.components.TsGrowthChartCommands.*;
+import static jdplus.toolkit.desktop.plugin.actions.PrintableWithPreview.PRINT_ACTION;
+import static jdplus.toolkit.desktop.plugin.actions.ResetableZoom.RESET_ZOOM_ACTION;
+
 import ec.util.chart.ObsFunction;
 import ec.util.chart.SeriesFunction;
 import ec.util.chart.SeriesPredicate;
 import ec.util.chart.TimeSeriesChart;
 import ec.util.chart.swing.JTimeSeriesChart;
 import ec.util.various.swing.JCommand;
+import java.awt.*;
+import java.text.NumberFormat;
+import java.util.List;
+import java.util.Locale;
+import javax.swing.*;
+import jdplus.toolkit.base.api.timeseries.Ts;
 import jdplus.toolkit.desktop.plugin.actions.Actions;
 import jdplus.toolkit.desktop.plugin.components.JTsGrowthChart;
 import jdplus.toolkit.desktop.plugin.components.TsSelectionBridge;
@@ -31,15 +41,6 @@ import jdplus.toolkit.desktop.plugin.jfreechart.TsXYDataset;
 import jdplus.toolkit.desktop.plugin.util.ActionMaps;
 import jdplus.toolkit.desktop.plugin.util.InputMaps;
 
-import javax.swing.*;
-import java.awt.*;
-import java.text.NumberFormat;
-import java.util.Locale;
-
-import static jdplus.toolkit.desktop.plugin.actions.PrintableWithPreview.PRINT_ACTION;
-import static jdplus.toolkit.desktop.plugin.actions.ResetableZoom.RESET_ZOOM_ACTION;
-import static internal.toolkit.desktop.plugin.components.TsGrowthChartCommands.*;
-
 /**
  * @author Kristof Bayens
  */
@@ -48,6 +49,8 @@ public final class TsGrowthChartUI implements InternalUI<JTsGrowthChart> {
     private JTsGrowthChart target;
 
     private final JTimeSeriesChart chartPanel = new JTimeSeriesChart();
+
+    private List<Ts> growthData = List.of();
 
     private InternalTsSelectionAdapter selectionListener;
     private HasObsFormatResolver obsFormatResolver;
@@ -78,14 +81,20 @@ public final class TsGrowthChartUI implements InternalUI<JTsGrowthChart> {
     private void registerActions() {
         ActionMap am = target.getActionMap();
         HasChartSupport.registerActions(target, am);
-        am.put(JTsGrowthChart.PREVIOUS_PERIOD_ACTION, applyGrowthKind(JTsGrowthChart.GrowthKind.PreviousPeriod).toAction(target));
-        am.put(JTsGrowthChart.PREVIOUS_YEAR_ACTION, applyGrowthKind(JTsGrowthChart.GrowthKind.PreviousYear).toAction(target));
+        am.put(
+                JTsGrowthChart.PREVIOUS_PERIOD_ACTION,
+                applyGrowthKind(JTsGrowthChart.GrowthKind.PreviousPeriod).toAction(target));
+        am.put(
+                JTsGrowthChart.PREVIOUS_YEAR_ACTION,
+                applyGrowthKind(JTsGrowthChart.GrowthKind.PreviousYear).toAction(target));
         HasObsFormatSupport.registerActions(target, am);
         HasTsCollectionSupport.registerActions(target, target.getActionMap());
         HasChartSupport.registerActions(target, target.getActionMap());
         HasObsFormatSupport.registerActions(target, target.getActionMap());
-        target.getActionMap().put(PRINT_ACTION, JCommand.of(JTimeSeriesChart::printImage).toAction(chartPanel));
-        target.getActionMap().put(RESET_ZOOM_ACTION, JCommand.of(JTimeSeriesChart::resetZoom).toAction(chartPanel));
+        target.getActionMap()
+                .put(PRINT_ACTION, JCommand.of(JTimeSeriesChart::printImage).toAction(chartPanel));
+        target.getActionMap()
+                .put(RESET_ZOOM_ACTION, JCommand.of(JTimeSeriesChart::resetZoom).toAction(chartPanel));
         ActionMaps.copyEntries(target.getActionMap(), false, chartPanel.getActionMap());
     }
 
@@ -117,7 +126,7 @@ public final class TsGrowthChartUI implements InternalUI<JTsGrowthChart> {
         chartPanel.setObsFormatter(new ObsFunction<String>() {
             @Override
             public String apply(int series, int obs) {
-                return target.getTsCollection().get(series).getData().get(obs).toShortString();
+                return growthData.get(series).getData().get(obs).toShortString();
             }
         });
         chartPanel.setLegendVisibilityPredicate(new SeriesPredicate() {
@@ -129,7 +138,7 @@ public final class TsGrowthChartUI implements InternalUI<JTsGrowthChart> {
         chartPanel.setSeriesRenderer(SeriesFunction.always(TimeSeriesChart.RendererType.COLUMN));
     }
 
-    //<editor-fold defaultstate="collapsed" desc="Interactive stuff">
+    // <editor-fold defaultstate="collapsed" desc="Interactive stuff">
     private void enableSeriesSelection() {
         chartPanel.getSeriesSelectionModel().addListSelectionListener(selectionListener);
     }
@@ -190,11 +199,12 @@ public final class TsGrowthChartUI implements InternalUI<JTsGrowthChart> {
             }
         });
     }
-    //</editor-fold>
+    // </editor-fold>
 
-    //<editor-fold defaultstate="collapsed" desc="Event handlers">
+    // <editor-fold defaultstate="collapsed" desc="Event handlers">
     private void onDataFormatChange() {
-        chartPanel.setPeriodFormat(new InternalComponents.TsDomainDateFormat(() -> target.getTsCollection().getDomain()));
+        chartPanel.setPeriodFormat(new InternalComponents.TsDomainDateFormat(
+                () -> target.getTsCollection().getDomain()));
     }
 
     private void onColorSchemeChange() {
@@ -204,7 +214,8 @@ public final class TsGrowthChartUI implements InternalUI<JTsGrowthChart> {
 
     private void onCollectionChange() {
         selectionListener.setEnabled(false);
-        chartPanel.setDataset(TsXYDataset.ofTs(target.computeGrowthData()));
+        growthData = target.computeGrowthData();
+        chartPanel.setDataset(TsXYDataset.ofTs(growthData));
         selectionListener.setEnabled(true);
     }
 
@@ -259,9 +270,10 @@ public final class TsGrowthChartUI implements InternalUI<JTsGrowthChart> {
 
     private void onComponentPopupMenuChange() {
         JPopupMenu popupMenu = target.getComponentPopupMenu();
-        chartPanel.setComponentPopupMenu(popupMenu != null ? popupMenu : buildChartMenu().getPopupMenu());
+        chartPanel.setComponentPopupMenu(
+                popupMenu != null ? popupMenu : buildChartMenu().getPopupMenu());
     }
-    //</editor-fold>
+    // </editor-fold>
 
     private JMenu buildKindMenu() {
         ActionMap am = target.getActionMap();
