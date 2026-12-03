@@ -16,10 +16,13 @@
     <url>${project.parent.url}</url>
 
     <properties>
-        <java.bundled.version>jdk-21.0.12.1+1</java.bundled.version>
-        <linux.java.bundled.version>${java.bundled.version}</linux.java.bundled.version>
-        <windows.java.bundled.version>${java.bundled.version}</windows.java.bundled.version>
-        <osx.java.bundled.version>${java.bundled.version}</osx.java.bundled.version>
+        <java.bundled.version>jdk-21.0.13.1+2</java.bundled.version>
+        <linux-x86_64.java.bundled.version>${java.bundled.version}</linux-x86_64.java.bundled.version>
+        <linux-aarch_64.java.bundled.version>${java.bundled.version}</linux-aarch_64.java.bundled.version>
+        <windows-x86_64.java.bundled.version>${java.bundled.version}</windows-x86_64.java.bundled.version>
+        <windows-aarch_64.java.bundled.version>jdk-21.0.12.1+1</windows-aarch_64.java.bundled.version>
+        <osx-x86_64.java.bundled.version>${java.bundled.version}</osx-x86_64.java.bundled.version>
+        <osx-aarch_64.java.bundled.version>${java.bundled.version}</osx-aarch_64.java.bundled.version>
     </properties>
 
     <dependencyManagement>
@@ -140,7 +143,7 @@
                                             <name>jdk-windows-x86_64</name>
                                             <distribution>temurin</distribution>
                                             <platform>windows-x86_64</platform>
-                                            <version>${windows.java.bundled.version}</version>
+                                            <version>${windows-x86_64.java.bundled.version}</version>
                                             <packageType>jre</packageType>
                                             <archiveType>zip</archiveType>
                                         </pkg>
@@ -148,7 +151,7 @@
                                             <name>jdk-windows-aarch_64</name>
                                             <distribution>temurin</distribution>
                                             <platform>windows-aarch64</platform>
-                                            <version>${windows.java.bundled.version}</version>
+                                            <version>${windows-aarch_64.java.bundled.version}</version>
                                             <packageType>jre</packageType>
                                             <archiveType>zip</archiveType>
                                         </pkg>
@@ -156,7 +159,7 @@
                                             <name>jdk-linux-x86_64</name>
                                             <distribution>temurin</distribution>
                                             <platform>linux-x86_64</platform>
-                                            <version>${linux.java.bundled.version}</version>
+                                            <version>${linux-x86_64.java.bundled.version}</version>
                                             <packageType>jre</packageType>
                                             <archiveType>tar.gz</archiveType>
                                         </pkg>
@@ -164,7 +167,7 @@
                                             <name>jdk-linux-aarch_64</name>
                                             <distribution>temurin</distribution>
                                             <platform>linux-aarch64</platform>
-                                            <version>${linux.java.bundled.version}</version>
+                                            <version>${linux-aarch_64.java.bundled.version}</version>
                                             <packageType>jre</packageType>
                                             <archiveType>tar.gz</archiveType>
                                         </pkg>
@@ -172,7 +175,7 @@
                                             <name>jdk-osx-x86_64</name>
                                             <distribution>temurin</distribution>
                                             <platform>osx-x86_64</platform>
-                                            <version>${osx.java.bundled.version}</version>
+                                            <version>${osx-x86_64.java.bundled.version}</version>
                                             <packageType>jre</packageType>
                                             <archiveType>tar.gz</archiveType>
                                         </pkg>
@@ -180,7 +183,7 @@
                                             <name>jdk-osx-aarch_64</name>
                                             <distribution>temurin</distribution>
                                             <platform>osx-aarch64</platform>
-                                            <version>${osx.java.bundled.version}</version>
+                                            <version>${osx-aarch_64.java.bundled.version}</version>
                                             <packageType>jre</packageType>
                                             <archiveType>tar.gz</archiveType>
                                         </pkg>
