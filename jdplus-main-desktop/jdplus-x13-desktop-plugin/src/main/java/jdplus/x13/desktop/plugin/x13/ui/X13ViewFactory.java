@@ -604,6 +604,7 @@ public class X13ViewFactory extends ProcDocumentViewFactory<X13Document> {
                             generateId(SaDictionaries.REG_T),
                             generateId(SaDictionaries.REG_S),
                             generateId(SaDictionaries.REG_I),
+                            generateId(SaDictionaries.REG_CAL),
                             generateId(SaDictionaries.REG_U)));
         }
 
