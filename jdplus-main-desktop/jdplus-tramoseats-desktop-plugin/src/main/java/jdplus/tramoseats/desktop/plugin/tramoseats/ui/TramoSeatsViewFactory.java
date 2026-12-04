@@ -588,6 +588,7 @@ public class TramoSeatsViewFactory extends ProcDocumentViewFactory<TramoSeatsDoc
                             generateId(SaDictionaries.REG_T),
                             generateId(SaDictionaries.REG_S),
                             generateId(SaDictionaries.REG_I),
+                            generateId(SaDictionaries.REG_CAL),
                             generateId(SaDictionaries.REG_U)));
         }
 
