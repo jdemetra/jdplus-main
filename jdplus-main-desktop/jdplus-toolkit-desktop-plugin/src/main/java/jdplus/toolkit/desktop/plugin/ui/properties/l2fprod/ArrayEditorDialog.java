@@ -1,15 +1,16 @@
 package jdplus.toolkit.desktop.plugin.ui.properties.l2fprod;
 
 import com.l2fprod.common.propertysheet.*;
-import jdplus.toolkit.desktop.plugin.DemetraIcons;
-import jdplus.toolkit.desktop.plugin.util.NbComponents;
 import ec.util.list.swing.JLists;
-
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.Window;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
+import java.awt.event.MouseEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -17,6 +18,8 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import javax.swing.*;
+import jdplus.toolkit.desktop.plugin.DemetraIcons;
+import jdplus.toolkit.desktop.plugin.util.NbComponents;
 
 /**
  *
@@ -47,14 +50,40 @@ public class ArrayEditorDialog<T> extends JDialog {
         if (duplicate == null) {
             currentList = Arrays.<T>asList(elements);
         } else {
-            currentList = Arrays.stream(elements).map(t -> duplicate.apply(t)).collect(Collectors.toCollection(ArrayList<T>::new));
+            currentList = Arrays.stream(elements)
+                    .map(t -> duplicate.apply(t))
+                    .collect(Collectors.toCollection(ArrayList<T>::new));
         }
 
         final JPanel pane = new JPanel(new BorderLayout());
         pane.setBorder(BorderFactory.createEmptyBorder(3, 3, 3, 3));
 
-        final JList list = new JList(JLists.modelOf(currentList));
+        final JList list = new JList(JLists.modelOf(currentList)) {
+            @Override
+            public String getToolTipText(MouseEvent e) {
+                int index = locationToIndex(e.getPoint());
+                if (index < 0 || !getCellBounds(index, index).contains(e.getPoint()) || !isSelectedIndex(index)) {
+                    return null;
+                }
+                return getModel().getElementAt(index).toString();
+            }
+        };
+        list.setToolTipText("");
         list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        list.setFixedCellHeight(20);
+        list.setCellRenderer((listComponent, value, index, isSelected, cellhasFocus) -> {
+            JLabel label = new JLabel();
+            if (value.toString().isBlank()) {
+                label.setText("unnamed");
+                label.setFont(listComponent.getFont().deriveFont(Font.ITALIC));
+            } else {
+                label.setText(value.toString());
+            }
+            label.setOpaque(true);
+            label.setBackground(isSelected ? listComponent.getSelectionBackground() : listComponent.getBackground());
+            label.setForeground(isSelected ? listComponent.getSelectionForeground() : listComponent.getForeground());
+            return label;
+        });
         JScrollPane scrollPane = NbComponents.newJScrollPane(list);
         scrollPane.setPreferredSize(new Dimension(150, 200));
         pane.add(scrollPane, BorderLayout.WEST);
@@ -73,8 +102,7 @@ public class ArrayEditorDialog<T> extends JDialog {
         psp.addFocusListener(new FocusListener() {
 
             @Override
-            public void focusGained(FocusEvent e) {
-            }
+            public void focusGained(FocusEvent e) {}
 
             @Override
             public void focusLost(FocusEvent e) {
@@ -115,7 +143,6 @@ public class ArrayEditorDialog<T> extends JDialog {
                 list.invalidate();
                 scrollPane.revalidate();
             });
-
         });
         buttonPane.add(addButton);
         final JButton deleteButton = new JButton(DemetraIcons.LIST_REMOVE_16);
@@ -162,7 +189,7 @@ public class ArrayEditorDialog<T> extends JDialog {
         buttonPane.add(clearButton);
 
         buttonPane.add(Box.createGlue());
-        final JButton okButton = new JButton("Ok");
+        final JButton okButton = new JButton("OK");
         okButton.setPreferredSize(new Dimension(80, 27));
         okButton.addActionListener(event -> ArrayEditorDialog.this.setVisible(false));
         okButton.setFocusPainted(false);
@@ -179,6 +206,15 @@ public class ArrayEditorDialog<T> extends JDialog {
         pane.add(buttonPane, BorderLayout.SOUTH);
         pane.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
 
+        ArrayEditorDialog.this.setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
+        ArrayEditorDialog.this.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                currentList = Arrays.asList(initialItems);
+                ArrayEditorDialog.this.setVisible(false);
+            }
+        });
+
         list.addListSelectionListener(event -> {
             if (list.getSelectedValue() != null) {
                 deleteButton.setEnabled(true);
@@ -187,20 +223,21 @@ public class ArrayEditorDialog<T> extends JDialog {
             } else {
                 deleteButton.setEnabled(false);
                 current = null;
-                model.setProperties(new Property[]{});
+                model.setProperties(new Property[] {});
             }
         });
 
-        list.addPropertyChangeListener(evt -> clearButton.setEnabled(list.getModel() != null && list.getModel().getSize() > 0));
+        list.addPropertyChangeListener(evt -> clearButton.setEnabled(
+                list.getModel() != null && list.getModel().getSize() > 0));
 
-//        addWindowListener(new WindowAdapter() {
-//            @Override
-//            public void windowClosing(WindowEvent we) {
-//                super.windowClosing(we);
-//                elementsList_ = new ArrayList<>(Arrays.asList(elements));
-//            }
-//        });
-//
+        //        addWindowListener(new WindowAdapter() {
+        //            @Override
+        //            public void windowClosing(WindowEvent we) {
+        //                super.windowClosing(we);
+        //                elementsList_ = new ArrayList<>(Arrays.asList(elements));
+        //            }
+        //        });
+        //
         setMinimumSize(new Dimension(400, 200));
         setContentPane(pane);
         pack();

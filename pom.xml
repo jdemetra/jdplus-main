@@ -4,7 +4,7 @@
 
     <groupId>eu.europa.ec.joinup.sat</groupId>
     <artifactId>jdplus-main</artifactId>
-    <version>3.9.0</version>
+    <version>3.10.0</version>
     <packaging>pom</packaging>
 
     <name>${project.artifactId}</name>
@@ -36,15 +36,15 @@
     </modules>
 
     <scm>
-        <connection>scm:git:git://github.com/${x.github.user}/${x.github.repo}.git</connection>
-        <developerConnection>scm:git:ssh://github.com:${x.github.user}/${x.github.repo}.git</developerConnection>
-        <url>https://github.com/${x.github.user}/${x.github.repo}/tree/master</url>
+        <url>https://github.com/jdemetra/jdplus-main</url>
+        <connection>scm:git:https://github.com/jdemetra/jdplus-main.git</connection>
+        <developerConnection>scm:git:https://github.com/jdemetra/jdplus-main.git</developerConnection>
     </scm>
 
     <properties>
         <!-- Java config -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <project.build.outputTimestamp>2026-09-14T10:43:30Z</project.build.outputTimestamp>
+        <project.build.outputTimestamp>2026-12-04T07:31:44Z</project.build.outputTimestamp>
         <maven.compiler.target>21</maven.compiler.target>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.release>21</maven.compiler.release>
@@ -66,48 +66,48 @@
 
         <!-- dependencies -->
         <jd2.version>2.2.6</jd2.version>
-        <protobuf.version>4.36.1</protobuf.version>
+        <protobuf.version>4.36.2</protobuf.version>
         <java-io-util.version>0.0.39</java-io-util.version>
         <java-sql-util.version>1.0.7</java-sql-util.version>
         <spreadsheet4j.version>2.6.0</spreadsheet4j.version>
-        <netbeans.version>RELEASE310</netbeans.version>
+        <netbeans.version>RELEASE320</netbeans.version>
+        <sdmx-dl.version>3.2.0</sdmx-dl.version>
 
         <!-- plugins -->
         <appassembler-maven-plugin.version>2.1.0</appassembler-maven-plugin.version>
-        <central-publishing-maven-plugin.version>0.11.0</central-publishing-maven-plugin.version>
-        <compatibility-maven-plugin.version>1.3.0</compatibility-maven-plugin.version>
-        <extra-enforcer-rules.version>1.12.0</extra-enforcer-rules.version>
-        <flatten-maven-plugin.version>1.8.0</flatten-maven-plugin.version>
-        <forbiddenapis.version>3.10</forbiddenapis.version>
+        <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
+        <nbbrd-maven-tools.version>1.6.0</nbbrd-maven-tools.version>
+        <extra-enforcer-rules.version>1.13.0</extra-enforcer-rules.version>
+        <flatten-maven-plugin.version>1.10.0</flatten-maven-plugin.version>
+        <forbiddenapis.version>3.11</forbiddenapis.version>
         <gitflow-maven-plugin.version>1.21.0</gitflow-maven-plugin.version>
-        <jdks-maven-plugin.version>1.26.0</jdks-maven-plugin.version>
-        <tidy-maven-plugin.version>1.4.0</tidy-maven-plugin.version>
-        <spotless-maven-plugin.version>3.10.2</spotless-maven-plugin.version>
-        <jreleaser-maven-plugin.version>1.26.0</jreleaser-maven-plugin.version>
+        <jdks-maven-plugin.version>1.27.0</jdks-maven-plugin.version>
+        <tidy-maven-plugin.version>1.5.0</tidy-maven-plugin.version>
+        <spotless-maven-plugin.version>3.12.0</spotless-maven-plugin.version>
+        <jreleaser-maven-plugin.version>1.27.0</jreleaser-maven-plugin.version>
         <maven-antrun-plugin.version>3.2.0</maven-antrun-plugin.version>
         <maven-archetype-plugin.version>3.4.1</maven-archetype-plugin.version>
         <maven-assembly-plugin.version>3.8.0</maven-assembly-plugin.version>
         <maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
         <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
-        <maven-deploy-plugin.version>3.1.4</maven-deploy-plugin.version>
-        <maven-enforcer-plugin.version>3.6.3</maven-enforcer-plugin.version>
-        <maven-install-plugin.version>3.1.4</maven-install-plugin.version>
+        <maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
+        <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
+        <maven-install-plugin.version>3.2.0</maven-install-plugin.version>
         <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
         <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
         <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
         <maven-shade-plugin.version>3.6.2</maven-shade-plugin.version>
         <maven-site-plugin.version>3.22.0</maven-site-plugin.version>
         <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
-        <maven-surefire-plugin.version>3.6.0</maven-surefire-plugin.version>
-        <maven-failsafe-plugin.version>3.6.0</maven-failsafe-plugin.version>
+        <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
+        <maven-failsafe-plugin.version>3.6.1</maven-failsafe-plugin.version>
         <modernizer-maven-plugin.version>3.5.0</modernizer-maven-plugin.version>
         <nbm-maven-plugin.version>14.5</nbm-maven-plugin.version>
         <pomchecker-enforcer-rules.version>1.15.0</pomchecker-enforcer-rules.version>
-        <protobuf-maven-plugin.version>5.1.8</protobuf-maven-plugin.version>
-        <sign-maven-plugin.version>1.1.0</sign-maven-plugin.version>
+        <protobuf-maven-plugin.version>5.1.12</protobuf-maven-plugin.version>
+        <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
         <heylogs.version>0.19.1</heylogs.version>
-        <nbbrd-enforcer-rules>1.3.0</nbbrd-enforcer-rules>
     </properties>
 
     <dependencies>
@@ -230,7 +230,7 @@
                         <dependency>
                             <groupId>com.github.nbbrd.nbbrd-maven-tools</groupId>
                             <artifactId>nbbrd-enforcer-rules</artifactId>
-                            <version>${nbbrd-enforcer-rules}</version>
+                            <version>${nbbrd-maven-tools.version}</version>
                         </dependency>
                     </dependencies>
                 </plugin>
@@ -270,9 +270,9 @@
                     <version>${maven-javadoc-plugin.version}</version>
                 </plugin>
                 <plugin>
-                    <groupId>org.simplify4u.plugins</groupId>
-                    <artifactId>sign-maven-plugin</artifactId>
-                    <version>${sign-maven-plugin.version}</version>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-gpg-plugin</artifactId>
+                    <version>${maven-gpg-plugin.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.sonatype.central</groupId>
@@ -298,6 +298,13 @@
                     <groupId>org.jreleaser</groupId>
                     <artifactId>jdks-maven-plugin</artifactId>
                     <version>${jdks-maven-plugin.version}</version>
+                    <dependencies>
+                        <dependency>
+                            <groupId>org.codehaus.plexus</groupId>
+                            <artifactId>plexus-xml</artifactId>
+                            <version>4.2.1</version>
+                        </dependency>
+                    </dependencies>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -313,6 +320,31 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-archetype-plugin</artifactId>
                     <version>${maven-archetype-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>com.github.nbbrd.nbbrd-maven-tools</groupId>
+                    <artifactId>compatibility-maven-plugin</artifactId>
+                    <version>${nbbrd-maven-tools.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>com.github.nbbrd.nbbrd-maven-tools</groupId>
+                    <artifactId>exe-icon-maven-plugin</artifactId>
+                    <version>${nbbrd-maven-tools.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>com.github.nbbrd.nbbrd-maven-tools</groupId>
+                    <artifactId>bundle-maven-plugin</artifactId>
+                    <version>${nbbrd-maven-tools.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>com.github.nbbrd.nbbrd-maven-tools</groupId>
+                    <artifactId>actionlint-maven-plugin</artifactId>
+                    <version>${nbbrd-maven-tools.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>com.github.nbbrd.nbbrd-maven-tools</groupId>
+                    <artifactId>buf-maven-plugin</artifactId>
+                    <version>${nbbrd-maven-tools.version}</version>
                 </plugin>
             </plugins>
         </pluginManagement>
@@ -393,6 +425,30 @@
             </plugin>
 
             <!-- 2 Enforce rules -->
+            <plugin>
+                <groupId>com.github.nbbrd.nbbrd-maven-tools</groupId>
+                <artifactId>actionlint-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>lint</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>com.github.nbbrd.nbbrd-maven-tools</groupId>
+                <artifactId>buf-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>lint</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
@@ -622,8 +678,11 @@
                         </executions>
                     </plugin>
                     <plugin>
-                        <groupId>org.simplify4u.plugins</groupId>
-                        <artifactId>sign-maven-plugin</artifactId>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <configuration>
+                            <signer>bc</signer>
+                        </configuration>
                         <executions>
                             <execution>
                                 <goals>
@@ -685,6 +744,8 @@
                 <heylogs.skip>true</heylogs.skip>
                 <tidy.skip>true</tidy.skip>
                 <spotless.skip>true</spotless.skip>
+                <actionlint.skip>true</actionlint.skip>
+                <buf.skip>true</buf.skip>
             </properties>
         </profile>
     </profiles>

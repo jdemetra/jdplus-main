@@ -4,11 +4,10 @@
  */
 package internal.toolkit.desktop.plugin.tools;
 
-import jdplus.toolkit.desktop.plugin.tools.ToolsPersistence;
-import jdplus.toolkit.desktop.plugin.nodes.ControlNode;
-import jdplus.toolkit.desktop.plugin.components.JTsTable;
 import java.awt.BorderLayout;
-
+import jdplus.toolkit.desktop.plugin.components.JTsTable;
+import jdplus.toolkit.desktop.plugin.nodes.ControlNode;
+import jdplus.toolkit.desktop.plugin.tools.ToolsPersistence;
 import nbbrd.design.ClassNameConstant;
 import org.netbeans.api.settings.ConvertAsProperties;
 import org.openide.awt.ActionID;
@@ -24,19 +23,16 @@ import org.openide.windows.WindowManager;
 /**
  * Top component which displays something.
  */
-@ConvertAsProperties(dtd = "-//ec.nbdemetra.ui.tools//List//EN",
-        autostore = false)
-@TopComponent.Description(preferredID = "ListTopComponent",
-        //iconBase="SET/PATH/TO/ICON/HERE", 
+@ConvertAsProperties(dtd = "-//ec.nbdemetra.ui.tools//List//EN", autostore = false)
+@TopComponent.Description(
+        preferredID = "ListTopComponent",
+        // iconBase="SET/PATH/TO/ICON/HERE",
         persistenceType = TopComponent.PERSISTENCE_ALWAYS)
 @TopComponent.Registration(mode = "tsnavigator", openAtStartup = false)
 @ActionID(category = "Window", id = JTsTableTopComponent.ID)
 @ActionReference(path = "Menu/Tools/Container", position = 400)
 @TopComponent.OpenActionRegistration(displayName = "#CTL_ListAction")
-@Messages({
-    "CTL_ListAction=List",
-    "CTL_ListTopComponent=List",
-    "HINT_ListTopComponent=This is a List window"
+@Messages({"CTL_ListAction=Time Series List", "CTL_ListTopComponent=List", "HINT_ListTopComponent=This is a List window"
 })
 public final class JTsTableTopComponent extends TopComponent implements ExplorerManager.Provider {
 
@@ -62,7 +58,7 @@ public final class JTsTableTopComponent extends TopComponent implements Explorer
     private void initComponents() {
 
         setLayout(new java.awt.BorderLayout());
-    }// </editor-fold>//GEN-END:initComponents
+    } // </editor-fold>//GEN-END:initComponents
 
     @Override
     public void open() {

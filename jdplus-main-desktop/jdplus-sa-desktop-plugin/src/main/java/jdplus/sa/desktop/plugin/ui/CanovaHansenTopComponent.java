@@ -4,13 +4,11 @@
  */
 package jdplus.sa.desktop.plugin.ui;
 
-import jdplus.toolkit.desktop.plugin.components.parts.HasTs;
-
 import java.beans.PropertyVetoException;
 import java.lang.reflect.InvocationTargetException;
-
 import jdplus.toolkit.base.api.timeseries.Ts;
 import jdplus.toolkit.base.core.data.analysis.WindowFunction;
+import jdplus.toolkit.desktop.plugin.components.parts.HasTs;
 import nbbrd.design.ClassNameConstant;
 import org.netbeans.api.settings.ConvertAsProperties;
 import org.openide.awt.ActionID;
@@ -28,17 +26,17 @@ import org.openide.windows.WindowManager;
 /**
  * Top component which displays something.
  */
-@ConvertAsProperties(dtd = "-//demetra.desktop.sa.ui//CanovaHansen//EN",
-        autostore = false)
-@TopComponent.Description(preferredID = "CanovaHansenTopComponent",
-        //iconBase="SET/PATH/TO/ICON/HERE", 
+@ConvertAsProperties(dtd = "-//demetra.desktop.sa.ui//CanovaHansen//EN", autostore = false)
+@TopComponent.Description(
+        preferredID = "CanovaHansenTopComponent",
+        // iconBase="SET/PATH/TO/ICON/HERE",
         persistenceType = TopComponent.PERSISTENCE_NEVER)
 @TopComponent.Registration(mode = "output", openAtStartup = false)
 @ActionID(category = "Window", id = CanovaHansenTopComponent.ID)
 @ActionReference(path = "Menu/Statistical methods/Seasonal Adjustment/Tools", position = 350)
 @TopComponent.OpenActionRegistration(displayName = "#CTL_CanovaHansenAction")
 @Messages({
-    "CTL_CanovaHansenAction=CanovaHansen",
+    "CTL_CanovaHansenAction=Canova-Hansen Test",
     "CTL_CanovaHansenTopComponent=CanovaHansen Window",
     "HINT_CanovaHansenTopComponent=This is a Canova-Hansen window"
 })
@@ -71,7 +69,7 @@ public final class CanovaHansenTopComponent extends TopComponent implements HasT
         Node node = new InternalNode();
         try {
             mgr.setRootContext(node);
-            mgr.setSelectedNodes(new Node[]{node});
+            mgr.setSelectedNodes(new Node[] {node});
         } catch (PropertyVetoException ex) {
             Exceptions.printStackTrace(ex);
         }
@@ -100,7 +98,7 @@ public final class CanovaHansenTopComponent extends TopComponent implements HasT
     private void initComponents() {
 
         setLayout(new javax.swing.BoxLayout(this, javax.swing.BoxLayout.LINE_AXIS));
-    }// </editor-fold>//GEN-END:initComponents
+    } // </editor-fold>//GEN-END:initComponents
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     // End of variables declaration//GEN-END:variables
@@ -128,9 +126,7 @@ public final class CanovaHansenTopComponent extends TopComponent implements HasT
 
     class InternalNode extends AbstractNode {
 
-        @Messages({
-            "canovahansenTopComponent.internalNode.displayName=Canova-Hansen"
-        })
+        @Messages({"canovahansenTopComponent.internalNode.displayName=Canova-Hansen"})
         InternalNode() {
             super(Children.LEAF);
             setDisplayName(Bundle.canovahansenTopComponent_internalNode_displayName());
@@ -185,7 +181,8 @@ public final class CanovaHansenTopComponent extends TopComponent implements HasT
                 }
 
                 @Override
-                public void setValue(Object t) throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
+                public void setValue(Object t)
+                        throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
                     view.setLog((Boolean) t);
                 }
             };
@@ -215,7 +212,8 @@ public final class CanovaHansenTopComponent extends TopComponent implements HasT
                 }
 
                 @Override
-                public void setValue(Object t) throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
+                public void setValue(Object t)
+                        throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
                     view.setTrend((Boolean) t);
                 }
             };
@@ -240,7 +238,8 @@ public final class CanovaHansenTopComponent extends TopComponent implements HasT
                 }
 
                 @Override
-                public void setValue(Object t) throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
+                public void setValue(Object t)
+                        throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
                     view.setLag1((Boolean) t);
                 }
             };
@@ -266,7 +265,8 @@ public final class CanovaHansenTopComponent extends TopComponent implements HasT
                 }
 
                 @Override
-                public void setValue(Object t) throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
+                public void setValue(Object t)
+                        throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
                     view.setWindowFunction((WindowFunction) t);
                 }
             };
@@ -291,7 +291,8 @@ public final class CanovaHansenTopComponent extends TopComponent implements HasT
                 }
 
                 @Override
-                public void setValue(Object t) throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
+                public void setValue(Object t)
+                        throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
                     view.setTruncationLag((Integer) t);
                 }
             };
@@ -320,7 +321,8 @@ public final class CanovaHansenTopComponent extends TopComponent implements HasT
                 }
 
                 @Override
-                public void setValue(Object t) throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
+                public void setValue(Object t)
+                        throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
                     view.setMinPeriod((Double) t);
                 }
             };
@@ -345,7 +347,8 @@ public final class CanovaHansenTopComponent extends TopComponent implements HasT
                 }
 
                 @Override
-                public void setValue(Object t) throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
+                public void setValue(Object t)
+                        throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
                     view.setMaxPeriod((Double) t);
                 }
             };
@@ -370,7 +373,8 @@ public final class CanovaHansenTopComponent extends TopComponent implements HasT
                 }
 
                 @Override
-                public void setValue(Object t) throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
+                public void setValue(Object t)
+                        throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
                     view.setResolution((Integer) t);
                 }
             };
@@ -395,7 +399,8 @@ public final class CanovaHansenTopComponent extends TopComponent implements HasT
                 }
 
                 @Override
-                public void setValue(Object t) throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
+                public void setValue(Object t)
+                        throws IllegalAccessException, IllegalArgumentException, InvocationTargetException {
                     view.setIntResolution((Boolean) t);
                 }
             };

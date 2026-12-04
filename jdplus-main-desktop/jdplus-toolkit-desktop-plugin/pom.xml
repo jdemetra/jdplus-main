@@ -5,7 +5,7 @@
     <parent>
         <groupId>eu.europa.ec.joinup.sat</groupId>
         <artifactId>jdplus-main-desktop</artifactId>
-        <version>3.9.0</version>
+        <version>3.10.0</version>
     </parent>
 
     <artifactId>jdplus-toolkit-desktop-plugin</artifactId>
@@ -16,7 +16,7 @@
     <url>${project.parent.url}</url>
 
     <properties>
-        <java-desktop-util.version>2.7.0</java-desktop-util.version>
+        <java-desktop-util.version>2.8.0</java-desktop-util.version>
     </properties>
 
     <dependencies>
@@ -84,6 +84,16 @@
         <dependency>
             <groupId>org.netbeans.api</groupId>
             <artifactId>org-netbeans-api-progress</artifactId>
+            <version>${netbeans.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-netbeans-spi-quicksearch</artifactId>
+            <version>${netbeans.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-openide-filesystems</artifactId>
             <version>${netbeans.version}</version>
         </dependency>
         <dependency>
@@ -187,7 +197,7 @@
         <dependency>
             <groupId>com.miglayout</groupId>
             <artifactId>miglayout-swing</artifactId>
-            <version>11.4.3</version>
+            <version>11.5.2</version>
         </dependency>
         <dependency>
             <groupId>org.tros</groupId>

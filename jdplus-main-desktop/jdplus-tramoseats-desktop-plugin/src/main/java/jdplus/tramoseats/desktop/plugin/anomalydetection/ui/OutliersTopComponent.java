@@ -1,33 +1,22 @@
 /*
  * Copyright 2013 National Bank of Belgium
  *
- * Licensed under the EUPL, Version 1.1 or â€“ as soon they will be approved 
+ * Licensed under the EUPL, Version 1.1 or â€“ as soon they will be approved
  * by the European Commission - subsequent versions of the EUPL (the "Licence");
  * You may not use this work except in compliance with the Licence.
  * You may obtain a copy of the Licence at:
- * 
+ *
  * http://ec.europa.eu/idabc/eupl
- * 
- * Unless required by applicable law or agreed to in writing, software 
+ *
+ * Unless required by applicable law or agreed to in writing, software
  * distributed under the Licence is distributed on an "AS IS" basis,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the Licence for the specific language governing permissions and 
+ * See the Licence for the specific language governing permissions and
  * limitations under the Licence.
  */
 package jdplus.tramoseats.desktop.plugin.anomalydetection.ui;
 
-import jdplus.toolkit.desktop.plugin.util.Stopwatch;
-import jdplus.toolkit.desktop.plugin.notification.MessageType;
-import jdplus.toolkit.desktop.plugin.notification.NotifyUtil;
-import jdplus.toolkit.desktop.plugin.DemetraIcons;
-import jdplus.tramoseats.desktop.plugin.anomalydetection.ControlNode;
-import jdplus.toolkit.desktop.plugin.util.NbComponents;
-import jdplus.toolkit.desktop.plugin.properties.PropertySheetDialogBuilder;
-import jdplus.toolkit.desktop.plugin.components.JTsGrid;
 import ec.util.chart.ObsIndex;
-import jdplus.toolkit.desktop.plugin.components.TsSelectionBridge;
-import jdplus.toolkit.desktop.plugin.ui.ActiveView;
-import jdplus.toolkit.desktop.plugin.ui.ActiveViewManager;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -47,6 +36,17 @@ import javax.swing.JSplitPane;
 import javax.swing.JToolBar;
 import javax.swing.SwingWorker;
 import jdplus.toolkit.base.core.regsarima.regular.RegSarimaModel;
+import jdplus.toolkit.desktop.plugin.DemetraIcons;
+import jdplus.toolkit.desktop.plugin.components.JTsGrid;
+import jdplus.toolkit.desktop.plugin.components.TsSelectionBridge;
+import jdplus.toolkit.desktop.plugin.notification.MessageType;
+import jdplus.toolkit.desktop.plugin.notification.NotifyUtil;
+import jdplus.toolkit.desktop.plugin.properties.PropertySheetDialogBuilder;
+import jdplus.toolkit.desktop.plugin.ui.ActiveView;
+import jdplus.toolkit.desktop.plugin.ui.ActiveViewManager;
+import jdplus.toolkit.desktop.plugin.util.NbComponents;
+import jdplus.toolkit.desktop.plugin.util.Stopwatch;
+import jdplus.tramoseats.desktop.plugin.anomalydetection.ControlNode;
 import nbbrd.design.ClassNameConstant;
 import org.netbeans.core.spi.multiview.CloseOperationState;
 import org.netbeans.core.spi.multiview.MultiViewElement;
@@ -67,18 +67,18 @@ import org.openide.windows.TopComponent;
  *
  * @author Mats Maggi
  */
-@TopComponent.Description(preferredID = "OutliersTopComponent",
-        persistenceType = TopComponent.PERSISTENCE_ONLY_OPENED)
+@TopComponent.Description(preferredID = "OutliersTopComponent", persistenceType = TopComponent.PERSISTENCE_ONLY_OPENED)
 @TopComponent.Registration(mode = "editor", openAtStartup = false)
 @ActionID(category = "Window", id = OutliersTopComponent.ID)
 @ActionReference(path = "Menu/Statistical methods/Anomaly Detection")
 @TopComponent.OpenActionRegistration(displayName = "#CTL_OutliersTopComponentAction")
 @NbBundle.Messages({
-    "CTL_OutliersTopComponentAction=Outliers Detection",
+    "CTL_OutliersTopComponentAction=Outlier Detection",
     "CTL_OutliersTopComponent=Outliers Detection Window",
     "HINT_OutliersTopComponent=This is an Outlier Detection Window"
 })
-public final class OutliersTopComponent extends TopComponent implements ExplorerManager.Provider, MultiViewElement, ActiveView {
+public final class OutliersTopComponent extends TopComponent
+        implements ExplorerManager.Provider, MultiViewElement, ActiveView {
 
     @ClassNameConstant
     public static final String ID = "jdplus.tramoseats.desktop.plugin.anomalydetection.ui.OutliersTopComponent";
@@ -136,7 +136,9 @@ public final class OutliersTopComponent extends TopComponent implements Explorer
                     case JTsAnomalyGrid.HOVERED_OBS_PROPERTY:
                         ObsIndex obs = (ObsIndex) evt.getNewValue();
                         JAnomalyDetectionChart.Model model = chart.getModel();
-                        if (obs.getObs() == -1 || model == null || !grid.getTsCollection().get(obs.getSeries()).equals(model.getTs())) {
+                        if (obs.getObs() == -1
+                                || model == null
+                                || !grid.getTsCollection().get(obs.getSeries()).equals(model.getTs())) {
                             chart.setHoveredObs(-1);
                         } else {
                             chart.setHoveredObs(obs.getObs());
@@ -155,7 +157,8 @@ public final class OutliersTopComponent extends TopComponent implements Explorer
                     if (obs == -1 || model == null) {
                         grid.setHoveredObs(ObsIndex.NULL);
                     } else {
-                        grid.setHoveredObs(ObsIndex.valueOf(grid.getTsCollection().indexOf(s -> s == model.getTs()), obs));
+                        grid.setHoveredObs(
+                                ObsIndex.valueOf(grid.getTsCollection().indexOf(s -> s == model.getTs()), obs));
                     }
                     break;
             }
@@ -177,7 +180,7 @@ public final class OutliersTopComponent extends TopComponent implements Explorer
 
         associateLookup(ExplorerUtils.createLookup(mgr, getActionMap()));
         try {
-            mgr.setSelectedNodes(new Node[]{node});
+            mgr.setSelectedNodes(new Node[] {node});
         } catch (PropertyVetoException ex) {
             Exceptions.printStackTrace(ex);
         }
@@ -213,7 +216,14 @@ public final class OutliersTopComponent extends TopComponent implements Explorer
                 runButton.setEnabled(!grid.getTsCollection().isEmpty());
                 makeBusy(false);
                 try {
-                    NotifyUtil.show("Done !", "Processed " + grid.getTsCollection().size() + " items in " + stopwatch.stop().toString(), MessageType.SUCCESS, null, null, null);
+                    NotifyUtil.show(
+                            "Done !",
+                            "Processed " + grid.getTsCollection().size() + " items in "
+                                    + stopwatch.stop().toString(),
+                            MessageType.SUCCESS,
+                            null,
+                            null,
+                            null);
                 } catch (IllegalStateException e) {
                 }
 
@@ -323,7 +333,8 @@ public final class OutliersTopComponent extends TopComponent implements Explorer
 
     @Override
     public CloseOperationState canCloseElement() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        throw new UnsupportedOperationException(
+                "Not supported yet."); // To change body of generated methods, choose Tools | Templates.
     }
 
     @Override
@@ -353,7 +364,7 @@ public final class OutliersTopComponent extends TopComponent implements Explorer
     public void componentDeactivated() {
         super.componentDeactivated();
         ActiveViewManager.getInstance().set(null);
-     }
+    }
 
     @Override
     public void componentActivated() {

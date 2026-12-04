@@ -5,7 +5,7 @@
     <parent>
         <groupId>eu.europa.ec.joinup.sat</groupId>
         <artifactId>jdplus-main-cli</artifactId>
-        <version>3.9.0</version>
+        <version>3.10.0</version>
     </parent>
 
     <artifactId>jdplus-main-cli-bin</artifactId>
@@ -55,6 +55,26 @@
         <dependency>
             <groupId>eu.europa.ec.joinup.sat</groupId>
             <artifactId>jdplus-spreadsheet-cli-plugin</artifactId>
+            <version>${project.version}</version>
+            <classifier>uber</classifier>
+            <scope>runtime</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>eu.europa.ec.joinup.sat</groupId>
+            <artifactId>jdplus-sdmx-cli-plugin</artifactId>
+            <version>${project.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>eu.europa.ec.joinup.sat</groupId>
+            <artifactId>jdplus-sdmx-cli-plugin</artifactId>
             <version>${project.version}</version>
             <classifier>uber</classifier>
             <scope>runtime</scope>
@@ -228,7 +248,7 @@
                     <endorsedDir>lib/ext</endorsedDir>
                     <copyConfigurationDirectory>true</copyConfigurationDirectory>
                     <extraJvmArguments>-Djava.util.logging.config.file=@BASEDIR@/etc/logging.properties
-                        --enable-native-access=ALL-UNNAMED
+                        --enable-native-access=ALL-UNNAMED -Djdk.xml.maxGeneralEntitySizeLimit=0 -Djdk.xml.totalEntitySizeLimit=50000000
                     </extraJvmArguments>
                     <programs>
                         <program>

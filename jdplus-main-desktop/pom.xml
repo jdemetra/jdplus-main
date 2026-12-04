@@ -5,7 +5,7 @@
     <parent>
         <groupId>eu.europa.ec.joinup.sat</groupId>
         <artifactId>jdplus-main</artifactId>
-        <version>3.9.0</version>
+        <version>3.10.0</version>
     </parent>
 
     <artifactId>jdplus-main-desktop</artifactId>
@@ -22,6 +22,7 @@
         <module>jdplus-sa-desktop-plugin</module>
         <module>jdplus-tramoseats-desktop-plugin</module>
         <module>jdplus-x13-desktop-plugin</module>
+        <module>jdplus-sdmx-desktop-plugin</module>
         <module>jdplus-main-desktop-branding</module>
         <module>jdplus-main-desktop-bin</module>
     </modules>
@@ -38,7 +39,7 @@
         <dependency>
             <groupId>com.formdev</groupId>
             <artifactId>flatlaf</artifactId>
-            <version>3.7.2</version>
+            <version>3.8</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

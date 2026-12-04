@@ -1,5 +1,8 @@
 package internal.toolkit.desktop.plugin.actions;
 
+import java.awt.*;
+import java.io.IOException;
+import java.net.URI;
 import jdplus.toolkit.desktop.plugin.notification.NotifyUtil;
 import nbbrd.design.ClassNameConstant;
 import org.openide.awt.ActionID;
@@ -10,14 +13,10 @@ import org.openide.util.HelpCtx;
 import org.openide.util.NbBundle;
 import org.openide.util.actions.NodeAction;
 
-import java.awt.*;
-import java.io.IOException;
-import java.net.URI;
-
 @ActionID(category = "Help", id = BrowseOnlineDocAction.ID)
 @ActionRegistration(displayName = "#BrowseOnlineDocAction", lazy = false)
 @ActionReference(path = "Menu/Help", position = 200)
-@NbBundle.Messages("BrowseOnlineDocAction=Online Docs")
+@NbBundle.Messages("BrowseOnlineDocAction=Online Documentation")
 public final class BrowseOnlineDocAction extends NodeAction {
 
     @ClassNameConstant
