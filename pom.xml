@@ -76,7 +76,7 @@
         <!-- plugins -->
         <appassembler-maven-plugin.version>2.1.0</appassembler-maven-plugin.version>
         <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
-        <nbbrd-maven-tools.version>1.6.0</nbbrd-maven-tools.version>
+        <nbbrd-maven-tools.version>1.6.1</nbbrd-maven-tools.version>
         <extra-enforcer-rules.version>1.13.0</extra-enforcer-rules.version>
         <flatten-maven-plugin.version>1.10.1</flatten-maven-plugin.version>
         <forbiddenapis.version>3.11</forbiddenapis.version>
