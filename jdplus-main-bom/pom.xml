@@ -390,6 +390,7 @@
                                         <target>https://github.com/jdemetra/jdplus-eurostat</target>
                                     </targets>
                                     <targetLimits>1,1,1,1,1,1</targetLimits>
+                                    <targetRefs>v,v,v,v,v,v</targetRefs>
                                     <logErrors>true</logErrors>
                                 </configuration>
                             </execution>
