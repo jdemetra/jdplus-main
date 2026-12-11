@@ -1,24 +1,24 @@
 /*
  * Copyright 2020 National Bank of Belgium
  *
- * Licensed under the EUPL, Version 1.2 or – as soon they will be approved 
+ * Licensed under the EUPL, Version 1.2 or – as soon they will be approved
  * by the European Commission - subsequent versions of the EUPL (the "Licence");
  * You may not use this work except in compliance with the Licence.
  * You may obtain a copy of the Licence at:
  *
  * https://joinup.ec.europa.eu/software/page/eupl
  *
- * Unless required by applicable law or agreed to in writing, software 
+ * Unless required by applicable law or agreed to in writing, software
  * distributed under the Licence is distributed on an "AS IS" basis,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the Licence for the specific language governing permissions and 
+ * See the Licence for the specific language governing permissions and
  * limitations under the Licence.
  */
 package jdplus.tramoseats.base.information;
 
 import jdplus.toolkit.base.api.DemetraVersion;
-import jdplus.toolkit.base.api.information.InformationSet;
 import jdplus.toolkit.base.api.arima.SarimaSpec;
+import jdplus.toolkit.base.api.information.InformationSet;
 import jdplus.toolkit.base.api.information.InformationSetSerializerEx;
 import jdplus.toolkit.base.api.processing.AlgorithmDescriptor;
 import jdplus.toolkit.base.api.processing.ProcSpecification;
@@ -33,54 +33,60 @@ import jdplus.tramoseats.base.api.tramo.TramoSpec;
 @lombok.experimental.UtilityClass
 public class TramoSpecMapping {
 
-    public static final InformationSetSerializerEx<TramoSpec, TsDomain> SERIALIZER_V3 = new InformationSetSerializerEx<TramoSpec, TsDomain>() {
-        @Override
-        public InformationSet write(TramoSpec object, TsDomain context, boolean verbose) {
-            return TramoSpecMapping.write(object, context, verbose);
-        }
+    public static final InformationSetSerializerEx<TramoSpec, TsDomain> SERIALIZER_V3 =
+            new InformationSetSerializerEx<TramoSpec, TsDomain>() {
+                @Override
+                public InformationSet write(TramoSpec object, TsDomain context, boolean verbose) {
+                    return TramoSpecMapping.write(object, context, verbose);
+                }
 
-        @Override
-        public TramoSpec read(InformationSet info, TsDomain context) {
-            return TramoSpecMapping.read(info, context);
-        }
+                @Override
+                public TramoSpec read(InformationSet info, TsDomain context) {
+                    return TramoSpecMapping.read(info, context);
+                }
 
-        @Override
-        public boolean match(DemetraVersion version) {
-            return version == DemetraVersion.JD3;
-        }
+                @Override
+                public boolean match(DemetraVersion version) {
+                    return version == DemetraVersion.JD3;
+                }
+            };
 
-    };
+    public static final InformationSetSerializerEx<TramoSpec, TsDomain> SERIALIZER_LEGACY =
+            new InformationSetSerializerEx<TramoSpec, TsDomain>() {
+                @Override
+                public InformationSet write(TramoSpec object, TsDomain context, boolean verbose) {
+                    return TramoSpecMapping.writeLegacy(object, context, verbose);
+                }
 
-    public static final InformationSetSerializerEx<TramoSpec, TsDomain> SERIALIZER_LEGACY = new InformationSetSerializerEx<TramoSpec, TsDomain>() {
-        @Override
-        public InformationSet write(TramoSpec object, TsDomain context, boolean verbose) {
-            return TramoSpecMapping.writeLegacy(object, context, verbose);
-        }
+                @Override
+                public TramoSpec read(InformationSet info, TsDomain context) {
+                    return TramoSpecMapping.readLegacy(info, context);
+                }
 
-        @Override
-        public TramoSpec read(InformationSet info, TsDomain context) {
-            return TramoSpecMapping.readLegacy(info, context);
-        }
+                @Override
+                public boolean match(DemetraVersion version) {
+                    return version == DemetraVersion.JD2;
+                }
+            };
 
-        @Override
-        public boolean match(DemetraVersion version) {
-            return version == DemetraVersion.JD2;
-        }
-    };
+    public static final String FREQUENCY = "frequency",
+            TRANSFORM = "transform",
+            AUTOMDL = "automdl",
+            ARIMA = "arima",
+            REGRESSION = "regression",
+            OUTLIER = "outlier",
+            ESTIMATE_OLD = "esimate",
+            ESTIMATE = "estimate";
 
-    public static final String FREQUENCY = "frequency", TRANSFORM = "transform",
-            AUTOMDL = "automdl", ARIMA = "arima",
-            REGRESSION = "regression", OUTLIER = "outlier", ESTIMATE_OLD = "esimate", ESTIMATE = "estimate";
-
-//    public static void fillDictionary(String prefix, Map<String, Class> dic) {
-//        EstimateSpecMapping.fillDictionary(InformationSet.item(prefix, ESTIMATE), dic);
-//        TransformSpecMapping.fillDictionary(InformationSet.item(prefix, TRANSFORM), dic);
-//        AutoModelSpecMapping.fillDictionary(InformationSet.item(prefix, AUTOMDL), dic);
-//        ArimaSpecMapping.fillDictionary(InformationSet.item(prefix, ARIMA), dic);
-//        OutlierSpecMapping.fillDictionary(InformationSet.item(prefix, OUTLIER), dic);
-//        RegressionSpecMapping.fillDictionary(InformationSet.item(prefix, REGRESSION), dic);
-//    }
-//
+    //    public static void fillDictionary(String prefix, Map<String, Class> dic) {
+    //        EstimateSpecMapping.fillDictionary(InformationSet.item(prefix, ESTIMATE), dic);
+    //        TransformSpecMapping.fillDictionary(InformationSet.item(prefix, TRANSFORM), dic);
+    //        AutoModelSpecMapping.fillDictionary(InformationSet.item(prefix, AUTOMDL), dic);
+    //        ArimaSpecMapping.fillDictionary(InformationSet.item(prefix, ARIMA), dic);
+    //        OutlierSpecMapping.fillDictionary(InformationSet.item(prefix, OUTLIER), dic);
+    //        RegressionSpecMapping.fillDictionary(InformationSet.item(prefix, REGRESSION), dic);
+    //    }
+    //
     public TramoSpec read(InformationSet info, TsDomain context) {
         if (info == null) {
             return TramoSpec.DEFAULT;
@@ -100,7 +106,7 @@ public class TramoSpecMapping {
         InformationSet estimate = info.getSubSet(ESTIMATE);
 
         Integer freq = info.get(FREQUENCY, Integer.class);
-        int ifreq = freq == null ? -1 : freq;   // Legacy format
+        int ifreq = freq == null ? -1 : freq; // Legacy format
 
         if (estimate == null) {
             estimate = info.getSubSet(ESTIMATE_OLD);
@@ -164,10 +170,10 @@ public class TramoSpecMapping {
         }
         InformationSet rinfo = info.getSubSet(REGRESSION);
         if (tinfo != null) {
-            builder.transform(TransformSpecMapping.read(tinfo));
+            builder.transform(TransformSpecMapping.readLegacy(tinfo));
         }
         if (oinfo != null) {
-            builder.outliers(OutlierSpecMapping.read(oinfo));
+            builder.outliers(OutlierSpecMapping.readLegacy(oinfo));
         }
         SarimaSpec.Builder ab = SarimaSpec.builder() //                .validator(SarimaValidator.VALIDATOR)
                 ;
@@ -180,7 +186,7 @@ public class TramoSpecMapping {
             builder.autoModel(AutoModelSpecMapping.read(amiinfo));
         }
         if (einfo != null) {
-            builder.estimate(EstimateSpecMapping.read(einfo));
+            builder.estimate(EstimateSpecMapping.readLegacy(einfo));
         }
         if (rinfo != null) {
             RegressionSpecMapping.readLegacy(rinfo, context, rb);
@@ -192,7 +198,7 @@ public class TramoSpecMapping {
     public InformationSet writeLegacy(TramoSpec spec, TsDomain context, boolean verbose) {
         InformationSet specInfo = new InformationSet();
         specInfo.set(ProcSpecification.ALGORITHM, TramoSpec.DESCRIPTOR_LEGACY);
-        InformationSet tinfo = TransformSpecMapping.write(spec.getTransform(), verbose);
+        InformationSet tinfo = TransformSpecMapping.writeLegacy(spec.getTransform(), verbose);
         if (tinfo != null) {
             specInfo.set(TRANSFORM, tinfo);
         }
@@ -204,7 +210,7 @@ public class TramoSpecMapping {
         if (amiinfo != null) {
             specInfo.set(AUTOMDL, amiinfo);
         }
-        InformationSet outlierinfo = OutlierSpecMapping.write(spec.getOutliers(), verbose);
+        InformationSet outlierinfo = OutlierSpecMapping.writeLegacy(spec.getOutliers(), verbose);
         if (outlierinfo != null) {
             specInfo.set(OUTLIER, outlierinfo);
         }
@@ -212,11 +218,10 @@ public class TramoSpecMapping {
         if (reginfo != null) {
             specInfo.set(REGRESSION, reginfo);
         }
-        InformationSet estimateinfo = EstimateSpecMapping.write(spec.getEstimate(), verbose);
+        InformationSet estimateinfo = EstimateSpecMapping.writeLegacy(spec.getEstimate(), verbose);
         if (estimateinfo != null) {
             specInfo.set(ESTIMATE_OLD, estimateinfo);
         }
         return specInfo;
     }
-
 }
