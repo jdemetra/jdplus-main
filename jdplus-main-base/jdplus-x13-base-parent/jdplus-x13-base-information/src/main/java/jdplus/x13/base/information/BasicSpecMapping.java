@@ -54,6 +54,25 @@ class BasicSpecMapping {
         return info;
     }
 
+    InformationSet writeLegacy(BasicSpec spec, boolean verbose) {
+        InformationSet info = new InformationSet();
+        TimeSelector span = spec.getSpan();
+        if (verbose || span.getType() != TimeSelector.SelectionType.All) {
+            if (span.getType() == TimeSelector.SelectionType.To
+                    || span.getType() == TimeSelector.SelectionType.Between) {
+                span = span.toBuilder().d1(span.getD1().minusDays(1)).build();
+            }
+            info.add(SPAN, span);
+        }
+        if (verbose || spec.isPreprocessing() != BasicSpec.DEF_PREPROCESSING) {
+            info.add(PREPROCESS, spec.isPreprocessing());
+        }
+        if (verbose || spec.isPreliminaryCheck() != BasicSpec.DEF_PRELIMINARYCHECK) {
+            info.add(PRELIMINARYCHECK, spec.isPreliminaryCheck());
+        }
+        return info;
+    }
+
     BasicSpec read(InformationSet info) {
 
         if (info == null) {
@@ -64,9 +83,39 @@ class BasicSpecMapping {
         Integer freq = info.get(FREQUENCY, Integer.class);
         if (freq != null) {
             builder.frequency(freq);
-        } else builder.frequency(-1);
+        } else {
+            builder.frequency(-1);
+        }
         TimeSelector span = info.get(SPAN, TimeSelector.class);
         if (span != null) {
+            builder.span(span);
+        }
+        Boolean preprocess = info.get(PREPROCESS, Boolean.class);
+        if (preprocess != null) {
+            builder.preprocessing(preprocess);
+        }
+        Boolean preliminaryChecks = info.get(PRELIMINARYCHECK, Boolean.class);
+        if (preliminaryChecks != null) {
+            builder.preliminaryCheck(preliminaryChecks);
+        }
+        return builder.build();
+    }
+
+    BasicSpec readLegacy(InformationSet info) {
+
+        if (info == null) {
+            return BasicSpec.DEFAULT_ENABLED;
+        }
+
+        BasicSpec.Builder builder = BasicSpec.builder();
+        builder.frequency(-1);
+        TimeSelector span = info.get(SPAN, TimeSelector.class);
+        if (span != null) {
+            if (span.getType() == TimeSelector.SelectionType.To
+                    || span.getType() == TimeSelector.SelectionType.Between) {
+                span = span.toBuilder().d1(span.getD1().plusDays(1)).build();
+            }
+
             builder.span(span);
         }
         Boolean preprocess = info.get(PREPROCESS, Boolean.class);

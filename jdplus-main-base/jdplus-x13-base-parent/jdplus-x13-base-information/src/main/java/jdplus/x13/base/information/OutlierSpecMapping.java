@@ -1,32 +1,31 @@
 /*
  * Copyright 2020 National Bank of Belgium
  *
- * Licensed under the EUPL, Version 1.2 or – as soon they will be approved 
+ * Licensed under the EUPL, Version 1.2 or – as soon they will be approved
  * by the European Commission - subsequent versions of the EUPL (the "Licence");
  * You may not use this work except in compliance with the Licence.
  * You may obtain a copy of the Licence at:
  *
  * https://joinup.ec.europa.eu/software/page/eupl
  *
- * Unless required by applicable law or agreed to in writing, software 
+ * Unless required by applicable law or agreed to in writing, software
  * distributed under the Licence is distributed on an "AS IS" basis,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the Licence for the specific language governing permissions and 
+ * See the Licence for the specific language governing permissions and
  * limitations under the Licence.
  */
 package jdplus.x13.base.information;
 
+import java.util.Locale;
+import java.util.Map;
 import jdplus.toolkit.base.api.information.InformationSet;
-import jdplus.x13.base.api.regarima.OutlierSpec;
-import jdplus.x13.base.api.regarima.SingleOutlierSpec;
 import jdplus.toolkit.base.api.timeseries.TimeSelector;
 import jdplus.toolkit.base.api.timeseries.regression.AdditiveOutlier;
 import jdplus.toolkit.base.api.timeseries.regression.LevelShift;
 import jdplus.toolkit.base.api.timeseries.regression.PeriodicOutlier;
 import jdplus.toolkit.base.api.timeseries.regression.TransitoryChange;
-
-import java.util.Locale;
-import java.util.Map;
+import jdplus.x13.base.api.regarima.OutlierSpec;
+import jdplus.x13.base.api.regarima.SingleOutlierSpec;
 
 /**
  *
@@ -36,8 +35,14 @@ import java.util.Map;
 class OutlierSpecMapping {
 
     final String SPAN = "span",
-            AO = "ao", LS = "ls", TC = "tc", SO = "so",
-            IO = "io", SLS = "sls", WO = "wo", TLS = "tls",
+            AO = "ao",
+            LS = "ls",
+            TC = "tc",
+            SO = "so",
+            IO = "io",
+            SLS = "sls",
+            WO = "wo",
+            TLS = "tls",
             DEFCV = "defcv",
             METHOD = "method",
             LSRUN = "lsrun",
@@ -70,7 +75,41 @@ class OutlierSpecMapping {
         if (verbose || span.getType() != TimeSelector.SelectionType.All) {
             info.add(SPAN, span);
         }
-        for (SingleOutlierSpec s : spec.getTypes()){
+        for (SingleOutlierSpec s : spec.getTypes()) {
+            info.add(s.getType().toLowerCase(Locale.ROOT), s.getCriticalValue());
+        }
+        if (verbose || spec.getDefaultCriticalValue() != 0) {
+            info.add(DEFCV, spec.getDefaultCriticalValue());
+        }
+        if (verbose || spec.getMethod() != OutlierSpec.Method.AddOne) {
+            info.add(METHOD, spec.getMethod().name());
+        }
+        if (verbose || spec.getLsRun() != 0) {
+            info.add(LSRUN, spec.getLsRun());
+        }
+        if (verbose || spec.getMonthlyTCRate() != OutlierSpec.DEF_TCRATE) {
+            info.add(TCRATE, spec.getMonthlyTCRate());
+        }
+        if (verbose || spec.getMaxIter() != OutlierSpec.DEF_NMAX) {
+            info.add(MAXITER, spec.getMaxIter());
+        }
+        return info;
+    }
+
+    InformationSet writeLegacy(OutlierSpec spec, boolean verbose) {
+        if (!verbose && !spec.isUsed()) {
+            return null;
+        }
+        InformationSet info = new InformationSet();
+        TimeSelector span = spec.getSpan();
+        if (verbose || span.getType() != TimeSelector.SelectionType.All) {
+            if (span.getType() == TimeSelector.SelectionType.To
+                    || span.getType() == TimeSelector.SelectionType.Between) {
+                span = span.toBuilder().d1(span.getD1().minusDays(1)).build();
+            }
+            info.add(SPAN, span);
+        }
+        for (SingleOutlierSpec s : spec.getTypes()) {
             info.add(s.getType().toLowerCase(Locale.ROOT), s.getCriticalValue());
         }
         if (verbose || spec.getDefaultCriticalValue() != 0) {
@@ -141,4 +180,57 @@ class OutlierSpecMapping {
         return builder.build();
     }
 
+    OutlierSpec readLegacy(InformationSet info) {
+        if (info == null) {
+            return OutlierSpec.DEFAULT_DISABLED;
+        }
+
+        OutlierSpec.Builder builder = OutlierSpec.builder();
+
+        TimeSelector span = info.get(SPAN, TimeSelector.class);
+        if (span != null) {
+            if (span.getType() == TimeSelector.SelectionType.To
+                    || span.getType() == TimeSelector.SelectionType.Between) {
+                span = span.toBuilder().d1(span.getD1().plusDays(1)).build();
+            }
+            builder = builder.span(span);
+        }
+        Double ao = info.get(AO, Double.class);
+        if (ao != null) {
+            builder.type(new SingleOutlierSpec(AdditiveOutlier.CODE, ao));
+        }
+        Double ls = info.get(LS, Double.class);
+        if (ls != null) {
+            builder.type(new SingleOutlierSpec(LevelShift.CODE, ls));
+        }
+        Double tc = info.get(TC, Double.class);
+        if (tc != null) {
+            builder.type(new SingleOutlierSpec(TransitoryChange.CODE, tc));
+        }
+        Double so = info.get(SO, Double.class);
+        if (so != null) {
+            builder.type(new SingleOutlierSpec(PeriodicOutlier.CODE, so));
+        }
+        Double defcv = info.get(DEFCV, Double.class);
+        if (defcv != null) {
+            builder.defaultCriticalValue(defcv);
+        }
+        Double tcr = info.get(TCRATE, Double.class);
+        if (tcr != null) {
+            builder.monthlyTCRate(tcr);
+        }
+        String method = info.get(METHOD, String.class);
+        if (method != null) {
+            builder.method(OutlierSpec.Method.valueOf(method));
+        }
+        Integer lsrun = info.get(LSRUN, Integer.class);
+        if (lsrun != null) {
+            builder.lsRun(lsrun);
+        }
+        Integer nmax = info.get(MAXITER, Integer.class);
+        if (nmax != null) {
+            builder.maxIter(nmax);
+        }
+        return builder.build();
+    }
 }

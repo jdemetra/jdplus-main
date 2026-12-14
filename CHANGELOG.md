@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- ![OTHER] Fix "missing" day when loading v2 workspace with time span "to" or "between" [#1142](https://github.com/jdemetra/jd3-main/issues/1142)
+
 ## [3.10.0] - 2026-12-04
 
 ### Added

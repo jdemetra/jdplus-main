@@ -17,14 +17,14 @@
 package jdplus.x13.base.information;
 
 import jdplus.toolkit.base.api.DemetraVersion;
-import jdplus.toolkit.base.api.information.InformationSet;
 import jdplus.toolkit.base.api.arima.SarimaSpec;
+import jdplus.toolkit.base.api.information.InformationSet;
 import jdplus.toolkit.base.api.information.InformationSetSerializerEx;
 import jdplus.toolkit.base.api.processing.AlgorithmDescriptor;
 import jdplus.toolkit.base.api.processing.ProcSpecification;
+import jdplus.toolkit.base.api.timeseries.TsDomain;
 import jdplus.x13.base.api.regarima.RegArimaSpec;
 import jdplus.x13.base.api.regarima.RegressionSpec;
-import jdplus.toolkit.base.api.timeseries.TsDomain;
 
 /**
  *
@@ -33,39 +33,41 @@ import jdplus.toolkit.base.api.timeseries.TsDomain;
 @lombok.experimental.UtilityClass
 public class RegArimaSpecMapping {
 
-    public static final InformationSetSerializerEx<RegArimaSpec, TsDomain> SERIALIZER_V3 = new InformationSetSerializerEx<RegArimaSpec, TsDomain>() {
-        @Override
-        public InformationSet write(RegArimaSpec object, TsDomain context, boolean verbose) {
-            return RegArimaSpecMapping.write(object, context, verbose);
-        }
+    public static final InformationSetSerializerEx<RegArimaSpec, TsDomain> SERIALIZER_V3 =
+            new InformationSetSerializerEx<RegArimaSpec, TsDomain>() {
+                @Override
+                public InformationSet write(RegArimaSpec object, TsDomain context, boolean verbose) {
+                    return RegArimaSpecMapping.write(object, context, verbose);
+                }
 
-        @Override
-        public RegArimaSpec read(InformationSet info, TsDomain context) {
-            return RegArimaSpecMapping.read(info, context);
-        }
+                @Override
+                public RegArimaSpec read(InformationSet info, TsDomain context) {
+                    return RegArimaSpecMapping.read(info, context);
+                }
 
-        @Override
-        public boolean match(DemetraVersion version) {
-            return version == DemetraVersion.JD3;
-        }
-    };
+                @Override
+                public boolean match(DemetraVersion version) {
+                    return version == DemetraVersion.JD3;
+                }
+            };
 
-    public static final InformationSetSerializerEx<RegArimaSpec, TsDomain> SERIALIZER_LEGACY = new InformationSetSerializerEx<RegArimaSpec, TsDomain>() {
-        @Override
-        public InformationSet write(RegArimaSpec object, TsDomain context, boolean verbose) {
-            return RegArimaSpecMapping.writeLegacy(object, context, verbose);
-        }
+    public static final InformationSetSerializerEx<RegArimaSpec, TsDomain> SERIALIZER_LEGACY =
+            new InformationSetSerializerEx<RegArimaSpec, TsDomain>() {
+                @Override
+                public InformationSet write(RegArimaSpec object, TsDomain context, boolean verbose) {
+                    return RegArimaSpecMapping.writeLegacy(object, context, verbose);
+                }
 
-        @Override
-        public RegArimaSpec read(InformationSet info, TsDomain context) {
-            return RegArimaSpecMapping.readLegacy(info, context);
-        }
+                @Override
+                public RegArimaSpec read(InformationSet info, TsDomain context) {
+                    return RegArimaSpecMapping.readLegacy(info, context);
+                }
 
-        @Override
-        public boolean match(DemetraVersion version) {
-            return version == DemetraVersion.JD3;
-        }
-    };
+                @Override
+                public boolean match(DemetraVersion version) {
+                    return version == DemetraVersion.JD2;
+                }
+            };
 
     public static final String METHOD = "regarima";
     public static final String FAMILY = "Modelling";
@@ -75,9 +77,14 @@ public class RegArimaSpecMapping {
     public static final String VERSION_V3 = "3.0.0";
     public static final AlgorithmDescriptor DESCRIPTOR_V3 = new AlgorithmDescriptor(FAMILY, METHOD, VERSION_V3);
 
-    public static final String BASIC = "basic", TRANSFORM = "transform",
-            AUTOMDL = "automdl", ARIMA = "arima",
-            REGRESSION = "regression", OUTLIER = "outlier", ESTIMATE_OLD = "esimate", ESTIMATE = "estimate";
+    public static final String BASIC = "basic",
+            TRANSFORM = "transform",
+            AUTOMDL = "automdl",
+            ARIMA = "arima",
+            REGRESSION = "regression",
+            OUTLIER = "outlier",
+            ESTIMATE_OLD = "esimate",
+            ESTIMATE = "estimate";
 
     public RegArimaSpec read(InformationSet info, TsDomain context) {
         if (info == null) {
@@ -93,8 +100,7 @@ public class RegArimaSpecMapping {
 
     public RegArimaSpec readV3(InformationSet info, TsDomain context) {
         InformationSet estimate = info.getSubSet(ESTIMATE);
-        if (estimate == null)
-            estimate = info.getSubSet(ESTIMATE_OLD);
+        if (estimate == null) estimate = info.getSubSet(ESTIMATE_OLD);
         return RegArimaSpec.builder()
                 .basic(BasicSpecMapping.read(info.getSubSet(BASIC)))
                 .transform(TransformSpecMapping.read(info.getSubSet(TRANSFORM)))
@@ -148,17 +154,16 @@ public class RegArimaSpecMapping {
         InformationSet ainfo = info.getSubSet(ARIMA);
         InformationSet amiinfo = info.getSubSet(AUTOMDL);
         InformationSet einfo = info.getSubSet(ESTIMATE_OLD);
-        if (einfo == null)
-            einfo = info.getSubSet(ESTIMATE);
+        if (einfo == null) einfo = info.getSubSet(ESTIMATE);
         InformationSet rinfo = info.getSubSet(REGRESSION);
         if (binfo != null) {
-            builder.basic(BasicSpecMapping.read(binfo));
+            builder.basic(BasicSpecMapping.readLegacy(binfo));
         }
         if (tinfo != null) {
             builder.transform(TransformSpecMapping.read(tinfo));
         }
         if (oinfo != null) {
-            builder.outliers(OutlierSpecMapping.read(oinfo));
+            builder.outliers(OutlierSpecMapping.readLegacy(oinfo));
         }
         SarimaSpec.Builder ab = SarimaSpec.builder() //                .validator(SarimaValidator.VALIDATOR)
                 ;
@@ -171,7 +176,7 @@ public class RegArimaSpecMapping {
             builder.autoModel(AutoModelSpecMapping.read(amiinfo));
         }
         if (einfo != null) {
-            builder.estimate(EstimateSpecMapping.read(einfo));
+            builder.estimate(EstimateSpecMapping.readLegacy(einfo));
         }
         if (rinfo != null) {
             RegressionSpecMapping.readLegacy(rinfo, context, rb);
@@ -183,7 +188,7 @@ public class RegArimaSpecMapping {
     public InformationSet writeLegacy(RegArimaSpec spec, TsDomain context, boolean verbose) {
         InformationSet specInfo = new InformationSet();
         specInfo.set("algorithm", RegArimaSpecMapping.DESCRIPTOR_LEGACY);
-        InformationSet binfo = BasicSpecMapping.write(spec.getBasic(), verbose);
+        InformationSet binfo = BasicSpecMapping.writeLegacy(spec.getBasic(), verbose);
         if (binfo != null) {
             specInfo.set(BASIC, binfo);
         }
@@ -199,7 +204,7 @@ public class RegArimaSpecMapping {
         if (amiinfo != null) {
             specInfo.set(AUTOMDL, amiinfo);
         }
-        InformationSet outlierinfo = OutlierSpecMapping.write(spec.getOutliers(), verbose);
+        InformationSet outlierinfo = OutlierSpecMapping.writeLegacy(spec.getOutliers(), verbose);
         if (outlierinfo != null) {
             specInfo.set(OUTLIER, outlierinfo);
         }
@@ -207,11 +212,10 @@ public class RegArimaSpecMapping {
         if (reginfo != null) {
             specInfo.set(REGRESSION, reginfo);
         }
-        InformationSet estimateinfo = EstimateSpecMapping.write(spec.getEstimate(), verbose);
+        InformationSet estimateinfo = EstimateSpecMapping.writeLegacy(spec.getEstimate(), verbose);
         if (estimateinfo != null) {
             specInfo.set(ESTIMATE_OLD, estimateinfo);
         }
         return specInfo;
     }
-
 }
