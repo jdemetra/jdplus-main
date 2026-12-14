@@ -65,7 +65,7 @@ public class RegArimaSpecMapping {
 
                 @Override
                 public boolean match(DemetraVersion version) {
-                    return version == DemetraVersion.JD3;
+                    return version == DemetraVersion.JD2;
                 }
             };
 
