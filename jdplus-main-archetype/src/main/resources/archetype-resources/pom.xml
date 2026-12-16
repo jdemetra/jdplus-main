@@ -297,6 +297,11 @@
                     <artifactId>compatibility-maven-plugin</artifactId>
                     <version>${nbbrd-maven-tools.version}</version>
                 </plugin>
+                <plugin>
+                    <groupId>com.github.nbbrd.nbbrd-maven-tools</groupId>
+                    <artifactId>actionlint-maven-plugin</artifactId>
+                    <version>${nbbrd-maven-tools.version}</version>
+                </plugin>
             </plugins>
         </pluginManagement>
         <plugins>
@@ -355,6 +360,18 @@
             </plugin>
 
             <!-- 2 Enforce rules -->
+            <plugin>
+                <groupId>com.github.nbbrd.nbbrd-maven-tools</groupId>
+                <artifactId>actionlint-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>lint</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
