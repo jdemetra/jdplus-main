@@ -16,7 +16,7 @@
     <url>${project.parent.url}</url>
 
     <properties>
-        <java.bundled.version>jdk-21.0.13.1+2</java.bundled.version>
+        <java.bundled.version>jdk-21.0.9+10</java.bundled.version>
         <linux-x86_64.java.bundled.version>${java.bundled.version}</linux-x86_64.java.bundled.version>
         <linux-aarch_64.java.bundled.version>${java.bundled.version}</linux-aarch_64.java.bundled.version>
         <windows-x86_64.java.bundled.version>${java.bundled.version}</windows-x86_64.java.bundled.version>
